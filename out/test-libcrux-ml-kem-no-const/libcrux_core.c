@@ -1702,17 +1702,17 @@ uint64_t libcrux_secrets_int_as_u64_80(uint16_t self)
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for u32}
 */
-int32_t libcrux_secrets_int_as_i32_c6(uint32_t self)
+int16_t libcrux_secrets_int_as_i16_c6(uint32_t self)
 {
-  return classify_f9_a8((int32_t)declassify_22_df(self));
+  return libcrux_secrets_int_public_integers_classify_f9_39((int16_t)declassify_22_df(self));
 }
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for u32}
 */
-int16_t libcrux_secrets_int_as_i16_c6(uint32_t self)
+int32_t libcrux_secrets_int_as_i32_c6(uint32_t self)
 {
-  return libcrux_secrets_int_public_integers_classify_f9_39((int16_t)declassify_22_df(self));
+  return classify_f9_a8((int32_t)declassify_22_df(self));
 }
 
 /**
@@ -1726,17 +1726,18 @@ uint32_t libcrux_secrets_int_as_u32_11(uint64_t self)
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
 */
-int32_t libcrux_secrets_int_as_i32_e5(int16_t self)
+int16_t libcrux_secrets_int_as_i16_e5(int16_t self)
 {
-  return classify_f9_a8((int32_t)libcrux_secrets_int_public_integers_declassify_22_39(self));
+  return
+    libcrux_secrets_int_public_integers_classify_f9_39(libcrux_secrets_int_public_integers_declassify_22_39(self));
 }
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
 */
-uint8_t libcrux_secrets_int_as_u8_e5(int16_t self)
+int32_t libcrux_secrets_int_as_i32_e5(int16_t self)
 {
-  return classify_f9_90((uint8_t)libcrux_secrets_int_public_integers_declassify_22_39(self));
+  return classify_f9_a8((int32_t)libcrux_secrets_int_public_integers_declassify_22_39(self));
 }
 
 /**
@@ -1750,10 +1751,9 @@ uint16_t libcrux_secrets_int_as_u16_e5(int16_t self)
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
 */
-int16_t libcrux_secrets_int_as_i16_e5(int16_t self)
+uint8_t libcrux_secrets_int_as_u8_e5(int16_t self)
 {
-  return
-    libcrux_secrets_int_public_integers_classify_f9_39(libcrux_secrets_int_public_integers_declassify_22_39(self));
+  return classify_f9_90((uint8_t)libcrux_secrets_int_public_integers_declassify_22_39(self));
 }
 
 /**
@@ -2373,6 +2373,45 @@ libcrux_ml_kem_types_unpack_private_key_e0(Eurydice_mut_borrow_slice_u8 private_
 }
 
 /**
+This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
+*/
+/**
+A monomorphic instance of libcrux_ml_kem.types.as_ref_17
+with const generics
+- SIZE= 1568
+*/
+Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_d9(Eurydice_arr_d1 *self)
+{
+  return Eurydice_array_to_slice_mut_b50(self);
+}
+
+/**
+This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
+*/
+/**
+A monomorphic instance of libcrux_ml_kem.types.as_ref_17
+with const generics
+- SIZE= 1088
+*/
+Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_52(Eurydice_arr_2b *self)
+{
+  return Eurydice_array_to_slice_mut_06(self);
+}
+
+/**
+This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
+*/
+/**
+A monomorphic instance of libcrux_ml_kem.types.as_ref_17
+with const generics
+- SIZE= 768
+*/
+Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_80(Eurydice_arr_d2 *self)
+{
+  return Eurydice_array_to_slice_mut_27(self);
+}
+
+/**
  A reference to the raw byte slice.
 */
 /**
@@ -2418,45 +2457,6 @@ with const generics
 Eurydice_arr_d1 *libcrux_ml_kem_types_as_slice_a9_d9(Eurydice_arr_d1 *self)
 {
   return self;
-}
-
-/**
-This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
-*/
-/**
-A monomorphic instance of libcrux_ml_kem.types.as_ref_17
-with const generics
-- SIZE= 1568
-*/
-Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_d9(Eurydice_arr_d1 *self)
-{
-  return Eurydice_array_to_slice_mut_b50(self);
-}
-
-/**
-This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
-*/
-/**
-A monomorphic instance of libcrux_ml_kem.types.as_ref_17
-with const generics
-- SIZE= 1088
-*/
-Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_52(Eurydice_arr_2b *self)
-{
-  return Eurydice_array_to_slice_mut_06(self);
-}
-
-/**
-This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
-*/
-/**
-A monomorphic instance of libcrux_ml_kem.types.as_ref_17
-with const generics
-- SIZE= 768
-*/
-Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_80(Eurydice_arr_d2 *self)
-{
-  return Eurydice_array_to_slice_mut_27(self);
 }
 
 /**

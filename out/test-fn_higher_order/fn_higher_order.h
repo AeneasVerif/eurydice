@@ -43,9 +43,9 @@ with const generics
 */
 typedef struct Eurydice_arr_2b_s { size_t data[5U]; } Eurydice_arr_2b;
 
-extern size_t core_clone_impls__impl_core__clone__Clone_for_usize__clone(const size_t *x0);
-
 extern int32_t core_clone_impls__impl_core__clone__Clone_for_i32__clone(const int32_t *x0);
+
+extern size_t core_clone_impls__impl_core__clone__Clone_for_usize__clone(const size_t *x0);
 
 #define core_cmp_Ordering_Less -1
 #define core_cmp_Ordering_Equal 0
@@ -112,19 +112,16 @@ core_cmp_impls__impl_core__cmp__PartialOrd_usize__for_usize__partial_cmp(
 typedef uint8_t core_result_Result_10;
 
 extern core_result_Result_10
-core_fmt_num__impl_core__fmt__Debug_for_usize__fmt(const size_t *x0, core_fmt_Formatter *x1);
-
-extern core_result_Result_10
 core_fmt_num__impl_core__fmt__Debug_for_i32__fmt(const int32_t *x0, core_fmt_Formatter *x1);
 
-extern tuple_c9
-core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
-  size_t x0,
-  size_t x1
-);
+extern core_result_Result_10
+core_fmt_num__impl_core__fmt__Debug_for_usize__fmt(const size_t *x0, core_fmt_Formatter *x1);
 
-extern core_option_Option_87
-core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
+extern tuple_21
+core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
+  const size_t *x0,
+  const size_t *x1
+);
 
 extern tuple_c9
 core_iter_range__impl_core__iter__range__Step_for_usize__forward_overflowing(
@@ -135,11 +132,14 @@ core_iter_range__impl_core__iter__range__Step_for_usize__forward_overflowing(
 extern core_option_Option_87
 core_iter_range__impl_core__iter__range__Step_for_usize__forward_checked(size_t x0, size_t x1);
 
-extern tuple_21
-core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
-  const size_t *x0,
-  const size_t *x1
+extern tuple_c9
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
+  size_t x0,
+  size_t x1
 );
+
+extern core_option_Option_87
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
 
 #define core_panicking_AssertKind_Eq 0
 #define core_panicking_AssertKind_Ne 1

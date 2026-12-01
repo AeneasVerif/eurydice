@@ -114,10 +114,10 @@ extern core_result_Result_10
 core_fmt__impl_core__fmt__Debug_for_bool__fmt(const bool *x0, core_fmt_Formatter *x1);
 
 extern core_result_Result_10
-core_fmt_num__impl_core__fmt__Debug_for_u32__fmt(const uint32_t *x0, core_fmt_Formatter *x1);
+core_fmt_num__impl_core__fmt__Debug_for_u16__fmt(const uint16_t *x0, core_fmt_Formatter *x1);
 
 extern core_result_Result_10
-core_fmt_num__impl_core__fmt__Debug_for_u16__fmt(const uint16_t *x0, core_fmt_Formatter *x1);
+core_fmt_num__impl_core__fmt__Debug_for_u32__fmt(const uint32_t *x0, core_fmt_Formatter *x1);
 
 extern core_result_Result_10
 core_fmt_num__impl_core__fmt__Debug_for_usize__fmt(const size_t *x0, core_fmt_Formatter *x1);

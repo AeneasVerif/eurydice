@@ -100,14 +100,11 @@ core_cmp_impls__impl_core__cmp__PartialOrd_i32__for_i32__partial_cmp(
   const int32_t *x1
 );
 
-extern tuple_90
-core_iter_range__impl_core__iter__range__Step_for_i32__backward_overflowing(
-  int32_t x0,
-  size_t x1
+extern tuple_21
+core_iter_range__impl_core__iter__range__Step_for_i32__steps_between(
+  const int32_t *x0,
+  const int32_t *x1
 );
-
-extern core_option_Option_9e
-core_iter_range__impl_core__iter__range__Step_for_i32__backward_checked(int32_t x0, size_t x1);
 
 extern tuple_90
 core_iter_range__impl_core__iter__range__Step_for_i32__forward_overflowing(
@@ -118,11 +115,14 @@ core_iter_range__impl_core__iter__range__Step_for_i32__forward_overflowing(
 extern core_option_Option_9e
 core_iter_range__impl_core__iter__range__Step_for_i32__forward_checked(int32_t x0, size_t x1);
 
-extern tuple_21
-core_iter_range__impl_core__iter__range__Step_for_i32__steps_between(
-  const int32_t *x0,
-  const int32_t *x1
+extern tuple_90
+core_iter_range__impl_core__iter__range__Step_for_i32__backward_overflowing(
+  int32_t x0,
+  size_t x1
 );
+
+extern core_option_Option_9e
+core_iter_range__impl_core__iter__range__Step_for_i32__backward_checked(int32_t x0, size_t x1);
 
 uint8_t for_other(Eurydice_borrow_slice_u8 input);
 

@@ -1135,9 +1135,9 @@ core_result_Result_8e;
 
 static inline uint32_t core_num__u8__count_ones(uint8_t x0);
 
-static inline uint64_t core_num__u64__rotate_left(uint64_t x0, uint32_t x1);
-
 static inline uint64_t core_num__u64__from_le_bytes(Eurydice_array_u8x8 x0);
+
+static inline uint64_t core_num__u64__rotate_left(uint64_t x0, uint32_t x1);
 
 static inline Eurydice_array_u8x8 core_num__u64__to_le_bytes(uint64_t x0);
 
@@ -1367,12 +1367,12 @@ uint64_t libcrux_secrets_int_as_u64_80(uint16_t self);
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for u32}
 */
-int32_t libcrux_secrets_int_as_i32_c6(uint32_t self);
+int16_t libcrux_secrets_int_as_i16_c6(uint32_t self);
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for u32}
 */
-int16_t libcrux_secrets_int_as_i16_c6(uint32_t self);
+int32_t libcrux_secrets_int_as_i32_c6(uint32_t self);
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for u64}
@@ -1382,12 +1382,12 @@ uint32_t libcrux_secrets_int_as_u32_11(uint64_t self);
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
 */
-int32_t libcrux_secrets_int_as_i32_e5(int16_t self);
+int16_t libcrux_secrets_int_as_i16_e5(int16_t self);
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
 */
-uint8_t libcrux_secrets_int_as_u8_e5(int16_t self);
+int32_t libcrux_secrets_int_as_i32_e5(int16_t self);
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
@@ -1397,7 +1397,7 @@ uint16_t libcrux_secrets_int_as_u16_e5(int16_t self);
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i16}
 */
-int16_t libcrux_secrets_int_as_i16_e5(int16_t self);
+uint8_t libcrux_secrets_int_as_u8_e5(int16_t self);
 
 /**
 This function found in impl {impl libcrux_secrets::int::CastOps for i32}
@@ -1718,6 +1718,36 @@ Eurydice_mut_borrow_slice_u8_x4
 libcrux_ml_kem_types_unpack_private_key_e0(Eurydice_mut_borrow_slice_u8 private_key);
 
 /**
+This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
+*/
+/**
+A monomorphic instance of libcrux_ml_kem.types.as_ref_17
+with const generics
+- SIZE= 1568
+*/
+Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_d9(Eurydice_arr_d1 *self);
+
+/**
+This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
+*/
+/**
+A monomorphic instance of libcrux_ml_kem.types.as_ref_17
+with const generics
+- SIZE= 1088
+*/
+Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_52(Eurydice_arr_2b *self);
+
+/**
+This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
+*/
+/**
+A monomorphic instance of libcrux_ml_kem.types.as_ref_17
+with const generics
+- SIZE= 768
+*/
+Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_80(Eurydice_arr_d2 *self);
+
+/**
  A reference to the raw byte slice.
 */
 /**
@@ -1755,36 +1785,6 @@ with const generics
 - SIZE= 1568
 */
 Eurydice_arr_d1 *libcrux_ml_kem_types_as_slice_a9_d9(Eurydice_arr_d1 *self);
-
-/**
-This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
-*/
-/**
-A monomorphic instance of libcrux_ml_kem.types.as_ref_17
-with const generics
-- SIZE= 1568
-*/
-Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_d9(Eurydice_arr_d1 *self);
-
-/**
-This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
-*/
-/**
-A monomorphic instance of libcrux_ml_kem.types.as_ref_17
-with const generics
-- SIZE= 1088
-*/
-Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_52(Eurydice_arr_2b *self);
-
-/**
-This function found in impl {impl core::convert::AsRef<[u8]> for libcrux_ml_kem::types::MlKemCiphertext<SIZE>}
-*/
-/**
-A monomorphic instance of libcrux_ml_kem.types.as_ref_17
-with const generics
-- SIZE= 768
-*/
-Eurydice_mut_borrow_slice_u8 libcrux_ml_kem_types_as_ref_17_80(Eurydice_arr_d2 *self);
 
 /**
 This function found in impl {impl core::default::Default for libcrux_ml_kem::types::MlKemPrivateKey<SIZE>}
