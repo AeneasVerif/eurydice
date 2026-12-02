@@ -18,11 +18,35 @@ extern "C" {
 #include "libcrux_core.h"
 
 /**
- Validate a public key.
+ Decapsulate ML-KEM 512
 
- Returns `true` if valid, and `false` otherwise.
+ Generates an [`MlKemSharedSecret`].
+ The input is a reference to an [`MlKem512PrivateKey`] and an [`MlKem512Ciphertext`].
 */
-bool libcrux_ml_kem_mlkem512_avx2_validate_public_key(Eurydice_arr_03 *public_key);
+Eurydice_arr_ec
+libcrux_ml_kem_mlkem512_avx2_decapsulate(
+  Eurydice_arr_ab0 *private_key,
+  Eurydice_arr_d2 *ciphertext
+);
+
+/**
+ Encapsulate ML-KEM 512
+
+ Generates an ([`MlKem512Ciphertext`], [`MlKemSharedSecret`]) tuple.
+ The input is a reference to an [`MlKem512PublicKey`] and [`SHARED_SECRET_SIZE`]
+ bytes of `randomness`.
+*/
+tuple_ab
+libcrux_ml_kem_mlkem512_avx2_encapsulate(
+  Eurydice_arr_03 *public_key,
+  Eurydice_arr_ec randomness
+);
+
+/**
+ Generate ML-KEM 512 Key Pair
+*/
+libcrux_ml_kem_types_MlKemKeyPair_0d
+libcrux_ml_kem_mlkem512_avx2_generate_key_pair(Eurydice_arr_c7 randomness);
 
 /**
  Validate a private key.
@@ -43,35 +67,11 @@ libcrux_ml_kem_mlkem512_avx2_validate_private_key(
 bool libcrux_ml_kem_mlkem512_avx2_validate_private_key_only(Eurydice_arr_ab0 *private_key);
 
 /**
- Generate ML-KEM 512 Key Pair
+ Validate a public key.
+
+ Returns `true` if valid, and `false` otherwise.
 */
-libcrux_ml_kem_types_MlKemKeyPair_0d
-libcrux_ml_kem_mlkem512_avx2_generate_key_pair(Eurydice_arr_c7 randomness);
-
-/**
- Encapsulate ML-KEM 512
-
- Generates an ([`MlKem512Ciphertext`], [`MlKemSharedSecret`]) tuple.
- The input is a reference to an [`MlKem512PublicKey`] and [`SHARED_SECRET_SIZE`]
- bytes of `randomness`.
-*/
-tuple_ab
-libcrux_ml_kem_mlkem512_avx2_encapsulate(
-  Eurydice_arr_03 *public_key,
-  Eurydice_arr_ec randomness
-);
-
-/**
- Decapsulate ML-KEM 512
-
- Generates an [`MlKemSharedSecret`].
- The input is a reference to an [`MlKem512PrivateKey`] and an [`MlKem512Ciphertext`].
-*/
-Eurydice_arr_ec
-libcrux_ml_kem_mlkem512_avx2_decapsulate(
-  Eurydice_arr_ab0 *private_key,
-  Eurydice_arr_d2 *ciphertext
-);
+bool libcrux_ml_kem_mlkem512_avx2_validate_public_key(Eurydice_arr_03 *public_key);
 
 #if defined(__cplusplus)
 }

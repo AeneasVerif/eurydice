@@ -418,46 +418,18 @@ decapsulate_190(
 }
 
 /**
- Validate a public key.
+ Decapsulate ML-KEM 768
 
- Returns `true` if valid, and `false` otherwise.
+ Generates an [`MlKemSharedSecret`].
+ The input is a reference to an [`MlKem768PrivateKey`] and an [`MlKem768Ciphertext`].
 */
-bool libcrux_ml_kem_mlkem768_avx2_validate_public_key(Eurydice_arr_5f *public_key)
-{
-  return validate_public_key_3b(public_key);
-}
-
-/**
- Validate a private key.
-
- Returns `true` if valid, and `false` otherwise.
-*/
-bool
-libcrux_ml_kem_mlkem768_avx2_validate_private_key(
+Eurydice_arr_ec
+libcrux_ml_kem_mlkem768_avx2_decapsulate(
   Eurydice_arr_7d *private_key,
   Eurydice_arr_2b *ciphertext
 )
 {
-  return validate_private_key_d3(private_key, ciphertext);
-}
-
-/**
- Validate the private key only.
-
- Returns `true` if valid, and `false` otherwise.
-*/
-bool libcrux_ml_kem_mlkem768_avx2_validate_private_key_only(Eurydice_arr_7d *private_key)
-{
-  return validate_private_key_only_3b(private_key);
-}
-
-/**
- Generate ML-KEM 768 Key Pair
-*/
-libcrux_ml_kem_mlkem768_MlKem768KeyPair
-libcrux_ml_kem_mlkem768_avx2_generate_key_pair(Eurydice_arr_c7 randomness)
-{
-  return generate_keypair_e9(&randomness);
+  return decapsulate_19(private_key, ciphertext);
 }
 
 /**
@@ -477,18 +449,68 @@ libcrux_ml_kem_mlkem768_avx2_encapsulate(
 }
 
 /**
- Decapsulate ML-KEM 768
+ Generate ML-KEM 768 Key Pair
+*/
+libcrux_ml_kem_mlkem768_MlKem768KeyPair
+libcrux_ml_kem_mlkem768_avx2_generate_key_pair(Eurydice_arr_c7 randomness)
+{
+  return generate_keypair_e9(&randomness);
+}
+
+/**
+ Decapsulate ML-KEM 768 (unpacked)
 
  Generates an [`MlKemSharedSecret`].
- The input is a reference to an [`MlKem768PrivateKey`] and an [`MlKem768Ciphertext`].
+ The input is a reference to an unpacked key pair of type [`MlKem768KeyPairUnpacked`]
+ and an [`MlKem768Ciphertext`].
 */
 Eurydice_arr_ec
-libcrux_ml_kem_mlkem768_avx2_decapsulate(
-  Eurydice_arr_7d *private_key,
+libcrux_ml_kem_mlkem768_avx2_unpacked_decapsulate(
+  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *private_key,
   Eurydice_arr_2b *ciphertext
 )
 {
-  return decapsulate_19(private_key, ciphertext);
+  return decapsulate_190(private_key, ciphertext);
+}
+
+/**
+ Encapsulate ML-KEM 768 (unpacked)
+
+ Generates an ([`MlKem768Ciphertext`], [`MlKemSharedSecret`]) tuple.
+ The input is a reference to an unpacked public key of type [`MlKem768PublicKeyUnpacked`],
+ the SHA3-256 hash of this public key, and [`SHARED_SECRET_SIZE`] bytes of `randomness`.
+*/
+tuple_f4
+libcrux_ml_kem_mlkem768_avx2_unpacked_encapsulate(
+  libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_ef *public_key,
+  Eurydice_arr_ec randomness
+)
+{
+  return encapsulate_260(public_key, &randomness);
+}
+
+/**
+ Generate ML-KEM 768 Key Pair in "unpacked" form.
+*/
+void
+libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair_mut(
+  Eurydice_arr_c7 randomness,
+  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair
+)
+{
+  generate_keypair_e90(randomness, key_pair);
+}
+
+/**
+ Generate ML-KEM 768 Key Pair in "unpacked" form.
+*/
+libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
+libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair(Eurydice_arr_c7 randomness)
+{
+  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
+  key_pair = libcrux_ml_kem_ind_cca_unpacked_default_87_e3();
+  libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair_mut(randomness, &key_pair);
+  return key_pair;
 }
 
 /**
@@ -510,15 +532,15 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_init_public_key(void)
 }
 
 /**
- Get the serialized public key.
+ Get an unpacked key from a private key.
 */
 void
-libcrux_ml_kem_mlkem768_avx2_unpacked_serialized_public_key(
-  libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_ef *public_key,
-  Eurydice_arr_5f *serialized
+libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_from_private_mut(
+  Eurydice_arr_7d *private_key,
+  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair
 )
 {
-  libcrux_ml_kem_ind_cca_unpacked_serialized_mut_86_79(public_key, serialized);
+  keypair_from_private_key_71(private_key, key_pair);
 }
 
 /**
@@ -547,18 +569,6 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_serialized_private_key_mut(
 /**
  Get the serialized public key.
 */
-void
-libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_serialized_public_key_mut(
-  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
-  Eurydice_arr_5f *serialized
-)
-{
-  libcrux_ml_kem_ind_cca_unpacked_serialized_public_key_mut_5b_79(key_pair, serialized);
-}
-
-/**
- Get the serialized public key.
-*/
 Eurydice_arr_5f
 libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_serialized_public_key(
   libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair
@@ -568,15 +578,15 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_serialized_public_key(
 }
 
 /**
- Get an unpacked key from a private key.
+ Get the serialized public key.
 */
 void
-libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_from_private_mut(
-  Eurydice_arr_7d *private_key,
-  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair
+libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_serialized_public_key_mut(
+  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
+  Eurydice_arr_5f *serialized
 )
 {
-  keypair_from_private_key_71(private_key, key_pair);
+  libcrux_ml_kem_ind_cca_unpacked_serialized_public_key_mut_5b_79(key_pair, serialized);
 }
 
 /**
@@ -595,6 +605,18 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_public_key(
 }
 
 /**
+ Get the serialized public key.
+*/
+void
+libcrux_ml_kem_mlkem768_avx2_unpacked_serialized_public_key(
+  libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_ef *public_key,
+  Eurydice_arr_5f *serialized
+)
+{
+  libcrux_ml_kem_ind_cca_unpacked_serialized_mut_86_79(public_key, serialized);
+}
+
+/**
  Get the unpacked public key.
 */
 void
@@ -607,58 +629,36 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_unpacked_public_key(
 }
 
 /**
- Generate ML-KEM 768 Key Pair in "unpacked" form.
+ Validate a private key.
+
+ Returns `true` if valid, and `false` otherwise.
 */
-void
-libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair_mut(
-  Eurydice_arr_c7 randomness,
-  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair
-)
-{
-  generate_keypair_e90(randomness, key_pair);
-}
-
-/**
- Generate ML-KEM 768 Key Pair in "unpacked" form.
-*/
-libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
-libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair(Eurydice_arr_c7 randomness)
-{
-  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
-  key_pair = libcrux_ml_kem_ind_cca_unpacked_default_87_e3();
-  libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair_mut(randomness, &key_pair);
-  return key_pair;
-}
-
-/**
- Encapsulate ML-KEM 768 (unpacked)
-
- Generates an ([`MlKem768Ciphertext`], [`MlKemSharedSecret`]) tuple.
- The input is a reference to an unpacked public key of type [`MlKem768PublicKeyUnpacked`],
- the SHA3-256 hash of this public key, and [`SHARED_SECRET_SIZE`] bytes of `randomness`.
-*/
-tuple_f4
-libcrux_ml_kem_mlkem768_avx2_unpacked_encapsulate(
-  libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_ef *public_key,
-  Eurydice_arr_ec randomness
-)
-{
-  return encapsulate_260(public_key, &randomness);
-}
-
-/**
- Decapsulate ML-KEM 768 (unpacked)
-
- Generates an [`MlKemSharedSecret`].
- The input is a reference to an unpacked key pair of type [`MlKem768KeyPairUnpacked`]
- and an [`MlKem768Ciphertext`].
-*/
-Eurydice_arr_ec
-libcrux_ml_kem_mlkem768_avx2_unpacked_decapsulate(
-  libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *private_key,
+bool
+libcrux_ml_kem_mlkem768_avx2_validate_private_key(
+  Eurydice_arr_7d *private_key,
   Eurydice_arr_2b *ciphertext
 )
 {
-  return decapsulate_190(private_key, ciphertext);
+  return validate_private_key_d3(private_key, ciphertext);
+}
+
+/**
+ Validate the private key only.
+
+ Returns `true` if valid, and `false` otherwise.
+*/
+bool libcrux_ml_kem_mlkem768_avx2_validate_private_key_only(Eurydice_arr_7d *private_key)
+{
+  return validate_private_key_only_3b(private_key);
+}
+
+/**
+ Validate a public key.
+
+ Returns `true` if valid, and `false` otherwise.
+*/
+bool libcrux_ml_kem_mlkem768_avx2_validate_public_key(Eurydice_arr_5f *public_key)
+{
+  return validate_public_key_3b(public_key);
 }
 

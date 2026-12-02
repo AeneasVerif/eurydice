@@ -18,11 +18,35 @@ extern "C" {
 #include "libcrux_core.h"
 
 /**
- Validate a public key.
+ Decapsulate ML-KEM 768
 
- Returns `true` if valid, and `false` otherwise.
+ Generates an [`MlKemSharedSecret`].
+ The input is a reference to an [`MlKem768PrivateKey`] and an [`MlKem768Ciphertext`].
 */
-bool libcrux_ml_kem_mlkem768_portable_validate_public_key(const Eurydice_arr_5f *public_key);
+Eurydice_arr_ec
+libcrux_ml_kem_mlkem768_portable_decapsulate(
+  const Eurydice_arr_7d *private_key,
+  const Eurydice_arr_2b *ciphertext
+);
+
+/**
+ Encapsulate ML-KEM 768
+
+ Generates an ([`MlKem768Ciphertext`], [`MlKemSharedSecret`]) tuple.
+ The input is a reference to an [`MlKem768PublicKey`] and [`SHARED_SECRET_SIZE`]
+ bytes of `randomness`.
+*/
+tuple_f4
+libcrux_ml_kem_mlkem768_portable_encapsulate(
+  const Eurydice_arr_5f *public_key,
+  Eurydice_arr_ec randomness
+);
+
+/**
+ Generate ML-KEM 768 Key Pair
+*/
+libcrux_ml_kem_mlkem768_MlKem768KeyPair
+libcrux_ml_kem_mlkem768_portable_generate_key_pair(Eurydice_arr_c7 randomness);
 
 /**
  Validate a private key.
@@ -44,35 +68,11 @@ bool
 libcrux_ml_kem_mlkem768_portable_validate_private_key_only(const Eurydice_arr_7d *private_key);
 
 /**
- Generate ML-KEM 768 Key Pair
+ Validate a public key.
+
+ Returns `true` if valid, and `false` otherwise.
 */
-libcrux_ml_kem_mlkem768_MlKem768KeyPair
-libcrux_ml_kem_mlkem768_portable_generate_key_pair(Eurydice_arr_c7 randomness);
-
-/**
- Encapsulate ML-KEM 768
-
- Generates an ([`MlKem768Ciphertext`], [`MlKemSharedSecret`]) tuple.
- The input is a reference to an [`MlKem768PublicKey`] and [`SHARED_SECRET_SIZE`]
- bytes of `randomness`.
-*/
-tuple_f4
-libcrux_ml_kem_mlkem768_portable_encapsulate(
-  const Eurydice_arr_5f *public_key,
-  Eurydice_arr_ec randomness
-);
-
-/**
- Decapsulate ML-KEM 768
-
- Generates an [`MlKemSharedSecret`].
- The input is a reference to an [`MlKem768PrivateKey`] and an [`MlKem768Ciphertext`].
-*/
-Eurydice_arr_ec
-libcrux_ml_kem_mlkem768_portable_decapsulate(
-  const Eurydice_arr_7d *private_key,
-  const Eurydice_arr_2b *ciphertext
-);
+bool libcrux_ml_kem_mlkem768_portable_validate_public_key(const Eurydice_arr_5f *public_key);
 
 #if defined(__cplusplus)
 }

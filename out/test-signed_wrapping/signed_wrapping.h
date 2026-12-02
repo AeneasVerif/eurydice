@@ -21,9 +21,6 @@ extern "C" {
 typedef uint8_t core_result_Result_10;
 
 extern core_result_Result_10
-core_fmt_num__impl_core__fmt__Debug_for_i8__fmt(const int8_t *x0, core_fmt_Formatter *x1);
-
-extern core_result_Result_10
 core_fmt_num__impl_core__fmt__Debug_for_i16__fmt(const int16_t *x0, core_fmt_Formatter *x1);
 
 extern core_result_Result_10
@@ -32,37 +29,40 @@ core_fmt_num__impl_core__fmt__Debug_for_i32__fmt(const int32_t *x0, core_fmt_For
 extern core_result_Result_10
 core_fmt_num__impl_core__fmt__Debug_for_i64__fmt(const int64_t *x0, core_fmt_Formatter *x1);
 
-static inline int8_t core_num__i8__wrapping_add(int8_t x0, int8_t x1);
+extern core_result_Result_10
+core_fmt_num__impl_core__fmt__Debug_for_i8__fmt(const int8_t *x0, core_fmt_Formatter *x1);
 
-static inline int8_t core_num__i8__wrapping_sub(int8_t x0, int8_t x1);
+static inline int8_t core_num__i8__wrapping_add(int8_t x0, int8_t x1);
 
 static inline int8_t core_num__i8__wrapping_mul(int8_t x0, int8_t x1);
 
 static inline int8_t core_num__i8__wrapping_neg(int8_t x0);
 
-static inline int16_t core_num__i16__wrapping_add(int16_t x0, int16_t x1);
+static inline int8_t core_num__i8__wrapping_sub(int8_t x0, int8_t x1);
 
-static inline int16_t core_num__i16__wrapping_sub(int16_t x0, int16_t x1);
+static inline int16_t core_num__i16__wrapping_add(int16_t x0, int16_t x1);
 
 static inline int16_t core_num__i16__wrapping_mul(int16_t x0, int16_t x1);
 
 static inline int16_t core_num__i16__wrapping_neg(int16_t x0);
 
-static inline int32_t core_num__i32__wrapping_add(int32_t x0, int32_t x1);
+static inline int16_t core_num__i16__wrapping_sub(int16_t x0, int16_t x1);
 
-static inline int32_t core_num__i32__wrapping_sub(int32_t x0, int32_t x1);
+static inline int32_t core_num__i32__wrapping_add(int32_t x0, int32_t x1);
 
 static inline int32_t core_num__i32__wrapping_mul(int32_t x0, int32_t x1);
 
 static inline int32_t core_num__i32__wrapping_neg(int32_t x0);
 
-static inline int64_t core_num__i64__wrapping_add(int64_t x0, int64_t x1);
+static inline int32_t core_num__i32__wrapping_sub(int32_t x0, int32_t x1);
 
-static inline int64_t core_num__i64__wrapping_sub(int64_t x0, int64_t x1);
+static inline int64_t core_num__i64__wrapping_add(int64_t x0, int64_t x1);
 
 static inline int64_t core_num__i64__wrapping_mul(int64_t x0, int64_t x1);
 
 static inline int64_t core_num__i64__wrapping_neg(int64_t x0);
+
+static inline int64_t core_num__i64__wrapping_sub(int64_t x0, int64_t x1);
 
 #define core_panicking_AssertKind_Eq 0
 #define core_panicking_AssertKind_Ne 1
