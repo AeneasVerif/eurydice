@@ -108,10 +108,10 @@ typedef uint8_t core_result_Result_10;
 extern core_result_Result_10
 core_fmt_num__impl_core__fmt__Debug_for_i32__fmt(const int32_t *x0, core_fmt_Formatter *x1);
 
-extern tuple_21
-core_iter_range__impl_core__iter__range__Step_for_i32__steps_between(
-  const int32_t *x0,
-  const int32_t *x1
+extern tuple_90
+core_iter_range__impl_core__iter__range__Step_for_i32__backward_overflowing(
+  int32_t x0,
+  size_t x1
 );
 
 extern tuple_90
@@ -121,16 +121,16 @@ core_iter_range__impl_core__iter__range__Step_for_i32__forward_overflowing(
 );
 
 extern core_option_Option_9e
-core_iter_range__impl_core__iter__range__Step_for_i32__forward_checked(int32_t x0, size_t x1);
-
-extern tuple_90
-core_iter_range__impl_core__iter__range__Step_for_i32__backward_overflowing(
-  int32_t x0,
-  size_t x1
-);
+core_iter_range__impl_core__iter__range__Step_for_i32__backward_checked(int32_t x0, size_t x1);
 
 extern core_option_Option_9e
-core_iter_range__impl_core__iter__range__Step_for_i32__backward_checked(int32_t x0, size_t x1);
+core_iter_range__impl_core__iter__range__Step_for_i32__forward_checked(int32_t x0, size_t x1);
+
+extern tuple_21
+core_iter_range__impl_core__iter__range__Step_for_i32__steps_between(
+  const int32_t *x0,
+  const int32_t *x1
+);
 
 #define core_panicking_AssertKind_Eq 0
 #define core_panicking_AssertKind_Ne 1

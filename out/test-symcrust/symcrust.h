@@ -47,9 +47,9 @@ with const generics
 */
 typedef struct Eurydice_arr_82_s { uint16_t data[256U]; } Eurydice_arr_82;
 
-extern uint8_t core_clone_impls__impl_core__clone__Clone_for_u8__clone(const uint8_t *x0);
-
 extern size_t core_clone_impls__impl_core__clone__Clone_for_usize__clone(const size_t *x0);
+
+extern uint8_t core_clone_impls__impl_core__clone__Clone_for_u8__clone(const uint8_t *x0);
 
 #define core_cmp_Ordering_Less -1
 #define core_cmp_Ordering_Equal 0
@@ -118,10 +118,10 @@ core_convert_num__impl_core__convert__From_u16__for_u32__from(uint16_t x0);
 static inline uint64_t
 core_convert_num__impl_core__convert__From_u32__for_u64__from(uint32_t x0);
 
-extern tuple_21
-core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
-  const size_t *x0,
-  const size_t *x1
+extern tuple_c9
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
+  size_t x0,
+  size_t x1
 );
 
 extern tuple_c9
@@ -131,16 +131,16 @@ core_iter_range__impl_core__iter__range__Step_for_usize__forward_overflowing(
 );
 
 extern core_option_Option_87
-core_iter_range__impl_core__iter__range__Step_for_usize__forward_checked(size_t x0, size_t x1);
-
-extern tuple_c9
-core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
-  size_t x0,
-  size_t x1
-);
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
 
 extern core_option_Option_87
-core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
+core_iter_range__impl_core__iter__range__Step_for_usize__forward_checked(size_t x0, size_t x1);
+
+extern tuple_21
+core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
+  const size_t *x0,
+  const size_t *x1
+);
 
 static inline Eurydice_array_u8x4 core_num__u32__to_le_bytes(uint32_t x0);
 

@@ -102,10 +102,10 @@ core_cmp_impls__impl_core__cmp__PartialOrd_usize__for_usize__partial_cmp(
   const size_t *x1
 );
 
-extern tuple_21
-core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
-  const size_t *x0,
-  const size_t *x1
+extern tuple_c9
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
+  size_t x0,
+  size_t x1
 );
 
 extern tuple_c9
@@ -115,16 +115,16 @@ core_iter_range__impl_core__iter__range__Step_for_usize__forward_overflowing(
 );
 
 extern core_option_Option_87
-core_iter_range__impl_core__iter__range__Step_for_usize__forward_checked(size_t x0, size_t x1);
-
-extern tuple_c9
-core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
-  size_t x0,
-  size_t x1
-);
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
 
 extern core_option_Option_87
-core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
+core_iter_range__impl_core__iter__range__Step_for_usize__forward_checked(size_t x0, size_t x1);
+
+extern tuple_21
+core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
+  const size_t *x0,
+  const size_t *x1
+);
 
 void traits2_main(void);
 
