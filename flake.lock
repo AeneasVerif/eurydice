@@ -28,11 +28,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797349652,
-        "narHash": "sha256-L6IP8tzGGNhD4yDSKB7bmOSeQORakJFwhR0qRVqWCTE=",
+        "lastModified": 1797591053,
+        "narHash": "sha256-srsXXmhQmYLxPcVnaNm23mrP6+q1qKyuQEYoPhU5//8=",
         "owner": "aeneasverif",
         "repo": "charon",
-        "rev": "bea3fcc27f625ee05ffe2a1acd1d761e8d2f32b9",
+        "rev": "9d9fddeb1619481e8bd13de4ce818508fbe81f37",
         "type": "github"
       },
       "original": {
