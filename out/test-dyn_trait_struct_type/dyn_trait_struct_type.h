@@ -15,6 +15,28 @@
 extern "C" {
 #endif
 
+typedef struct core_marker_Destruct_vtable_s core_marker_Destruct_vtable;
+
+/**
+A monomorphic instance of Eurydice.dst_ref_mut
+with types Eurydice_c_void_t,  core_marker_Destruct_vtable*
+
+*/
+typedef struct Eurydice_dst_ref_mut_59_s
+{
+  Eurydice_c_void_t *ptr;
+  core_marker_Destruct_vtable *meta;
+}
+Eurydice_dst_ref_mut_59;
+
+typedef struct core_marker_Destruct_vtable_s
+{
+  size_t size;
+  size_t align;
+  void (*drop)(Eurydice_dst_ref_mut_59 x0);
+}
+core_marker_Destruct_vtable;
+
 typedef struct core_marker_MetaSized_vtable_s core_marker_MetaSized_vtable;
 
 /**
@@ -34,6 +56,7 @@ typedef struct core_marker_MetaSized_vtable_s
   size_t size;
   size_t align;
   void (*drop)(Eurydice_dst_ref_mut_90 x0);
+  const core_marker_Destruct_vtable *root;
 }
 core_marker_MetaSized_vtable;
 
@@ -70,6 +93,7 @@ typedef struct dyn_trait_struct_type_Trait_vtable_s
   void (*drop)(Eurydice_dst_ref_mut_d6 x0);
   void (*method_method)(Eurydice_dst_ref_shared_d6 x0);
   const core_marker_MetaSized_vtable *super_trait_0;
+  const core_marker_Destruct_vtable *root;
 }
 dyn_trait_struct_type_Trait_vtable;
 
