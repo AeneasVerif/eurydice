@@ -14,6 +14,13 @@ typedef struct const_int32_t__x2_s
 }
 const_int32_t__x2;
 
+typedef struct const_size_t__x2_s
+{
+  const size_t *fst;
+  const size_t *snd;
+}
+const_size_t__x2;
+
 void step_by_bar(void)
 {
   int32_t i0 = 0;
@@ -57,9 +64,25 @@ void step_by_main2(void)
   }
 }
 
+size_t step_by_variable_step(size_t n)
+{
+  size_t count = (size_t)0U;
+  for (size_t i = (size_t)1U; i < (size_t)20U; i += (size_t)n)
+  {
+    count++;
+  }
+  return count;
+}
+
 void step_by_main(void)
 {
   step_by_main2();
+  /* original Rust expression is not an lvalue in C */
+  size_t lvalue0 = step_by_variable_step((size_t)5U);
+  /* original Rust expression is not an lvalue in C */
+  size_t lvalue = (size_t)4U;
+  const_size_t__x2 uu____0 = { .fst = &lvalue0, .snd = &lvalue };
+  EURYDICE_ASSERT(*uu____0.fst == *uu____0.snd, "panic!");
   for (int32_t i = 0; i < 24; i++)
   {
 
