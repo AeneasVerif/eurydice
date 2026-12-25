@@ -219,6 +219,14 @@ let remove_array_repeats =
           end
       | _ -> super#visit_EApp env e es
 
+    (* Not in let-binding position either; same as above, but we let-bind the whole struct rather than
+       just the array underneath, so that visit_ELet can initialize it in place. *)
+    method! visit_EFlat ((under_global, t) as env) fields =
+      let e = with_type t (EFlat fields) in
+      match self#wrapped_repeat under_global e with
+      | Some _ -> self#visit_ELet env (H.fresh_binder ~mut:true "lit" t) e (with_type t (EBound 0))
+      | None -> super#visit_EFlat env fields
+
     method private assert_length len =
       match len.node with
       | EConstant (_, s) -> int_of_string s
@@ -272,6 +280,34 @@ let remove_array_repeats =
             e
           else
             raise Not_found
+
+    (* Recognizes { .data = [init; len] }, possibly underneath structs with a single field, provided it
+       cannot be expanded into an initializer list. Returns the length, the initial value, and a
+       function that projects the array out of the struct. *)
+    method private wrapped_repeat under_global e =
+      match e.node with
+      | EFlat
+          [
+            ( Some "data",
+              {
+                node =
+                  EApp
+                    ({ node = ETApp ({ node = EQualified lid; _ }, [ len ], _, [ _ ]); _ }, [ init ]);
+                typ = t_array;
+                _;
+              } );
+          ]
+        when lid = Builtin.array_repeat.name && self#is_arr_typ e.typ -> (
+          match self#expand_repeat under_global e with
+          | _ -> None
+          | exception Not_found -> Some (len, init, fun e -> with_type t_array (EField (e, "data")))
+          )
+      | EFlat [ (Some f, e1) ] ->
+          Option.map
+            (fun (len, init, array_of) ->
+              len, init, fun e -> array_of (with_type e1.typ (EField (e, f))))
+            (self#wrapped_repeat under_global e1)
+      | _ -> None
 
     method! visit_DGlobal _env flags name n t e1 = super#visit_DGlobal true flags name n t e1
 
@@ -328,25 +364,13 @@ let remove_array_repeats =
                 (* Case 3. *)
                 self#fill_in_place env b len init Fun.id e2)
           end
-      | EFlat
-          [
-            ( Some "data",
-              {
-                node =
-                  EApp
-                    ({ node = ETApp ({ node = EQualified lid; _ }, [ len ], _, [ _ ]); _ }, [ init ]);
-                typ = t_array;
-                _;
-              } );
-          ]
-        when lid = Builtin.array_repeat.name && self#is_arr_typ e1.typ ->
-          (* Same as above, except that the array is wrapped in a struct. Initializing the field
-             in place avoids a temporary array, along with a copy of it into the field. *)
-          begin try ELet (b, (self#expand_repeat under_global) e1, self#visit_expr env e2)
-          with Not_found ->
-            self#fill_in_place env b len init (fun b -> with_type t_array (EField (b, "data"))) e2
-          end
-      | _ -> super#visit_ELet env b e1 e2
+      | _ -> (
+          match self#wrapped_repeat under_global e1 with
+          | Some (len, init, array_of) ->
+              (* Same as above, except that the array is wrapped in a struct. Initializing the field
+                 in place avoids a temporary array, along with a copy of it into the field. *)
+              self#fill_in_place env b len init array_of e2
+          | None -> super#visit_ELet env b e1 e2)
   end
 
 let remove_array_from_fn files =

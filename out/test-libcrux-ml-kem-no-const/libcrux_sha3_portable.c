@@ -1655,12 +1655,10 @@ with const generics
 KRML_MUSTINLINE Eurydice_arr_7c libcrux_sha3_generic_keccak_new_26_71(void)
 {
   Eurydice_arr_7c lit;
-  uint64_t repeat_expression[25U];
   for (size_t i = (size_t)0U; i < (size_t)25U; i++)
   {
-    repeat_expression[i] = libcrux_sha3_simd_portable_zero_d1();
+    lit.data[i] = libcrux_sha3_simd_portable_zero_d1();
   }
-  memcpy(lit.data, repeat_expression, (size_t)25U * sizeof (uint64_t));
   return lit;
 }
 

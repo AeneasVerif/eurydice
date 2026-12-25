@@ -2445,12 +2445,10 @@ with const generics
 static KRML_MUSTINLINE Eurydice_arr_c40 new_26_5d(void)
 {
   Eurydice_arr_c40 lit;
-  __m256i repeat_expression[25U];
   for (size_t i = (size_t)0U; i < (size_t)25U; i++)
   {
-    repeat_expression[i] = zero_f5();
+    lit.data[i] = zero_f5();
   }
-  memcpy(lit.data, repeat_expression, (size_t)25U * sizeof (__m256i));
   return lit;
 }
 

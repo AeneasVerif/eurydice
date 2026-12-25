@@ -29,12 +29,10 @@ void nested_arrays_main(void)
   for (size_t i0 = (size_t)0U; i0 < (size_t)3U; i0++)
   {
     Eurydice_arr_40 lit;
-    nested_arrays_Key repeat_expression[3U];
     for (size_t i = (size_t)0U; i < (size_t)3U; i++)
     {
-      repeat_expression[i] = NESTED_ARRAYS_ZERO;
+      lit.data[i] = NESTED_ARRAYS_ZERO;
     }
-    memcpy(lit.data, repeat_expression, (size_t)3U * sizeof (nested_arrays_Key));
     keys.data[i0] = lit;
   }
   for (size_t i0 = (size_t)0U; i0 < (size_t)3U; i0++)

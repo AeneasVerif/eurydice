@@ -17,14 +17,15 @@ const_uint32_t__x2;
 void issue_k630_main(void)
 {
   Eurydice_arr_21 v;
-  KRML_MAYBE_FOR5(i,
+  KRML_MAYBE_FOR5(i0,
     (size_t)0U,
     (size_t)5U,
     (size_t)1U,
     Eurydice_arr_d5 lit;
-    uint32_t repeat_expression = 2U;
-    memcpy(lit.data, &repeat_expression, (size_t)1U * sizeof (uint32_t));
-    v.data[i] = lit;);
+    {
+      lit.data[0U] = 2U;
+    }
+    v.data[i0] = lit;);
   /* original Rust expression is not an lvalue in C */
   uint32_t lvalue = 2U;
   const_uint32_t__x2 uu____0 = { .fst = &v.data[0U].data[0U], .snd = &lvalue };

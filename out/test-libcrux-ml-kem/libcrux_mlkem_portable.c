@@ -179,13 +179,11 @@ with const generics
 static inline Eurydice_arr_4a shake128_init_absorb_final_23(const Eurydice_arr_56 *input)
 {
   Eurydice_arr_4a shake128_state;
-  Eurydice_arr_7c repeat_expression[4U];
   KRML_MAYBE_FOR4(i,
     (size_t)0U,
     (size_t)4U,
     (size_t)1U,
-    repeat_expression[i] = libcrux_sha3_portable_incremental_shake128_init(););
-  memcpy(shake128_state.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_7c));
+    shake128_state.data[i] = libcrux_sha3_portable_incremental_shake128_init(););
   KRML_MAYBE_FOR4(i,
     (size_t)0U,
     (size_t)4U,
@@ -204,13 +202,11 @@ with const generics
 static inline Eurydice_arr_1b shake128_init_absorb_final_78(const Eurydice_arr_81 *input)
 {
   Eurydice_arr_1b shake128_state;
-  Eurydice_arr_7c repeat_expression[3U];
   KRML_MAYBE_FOR3(i,
     (size_t)0U,
     (size_t)3U,
     (size_t)1U,
-    repeat_expression[i] = libcrux_sha3_portable_incremental_shake128_init(););
-  memcpy(shake128_state.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_7c));
+    shake128_state.data[i] = libcrux_sha3_portable_incremental_shake128_init(););
   KRML_MAYBE_FOR3(i,
     (size_t)0U,
     (size_t)3U,
@@ -229,13 +225,11 @@ with const generics
 static inline Eurydice_arr_e3 shake128_init_absorb_final_af(const Eurydice_arr_bf *input)
 {
   Eurydice_arr_e3 shake128_state;
-  Eurydice_arr_7c repeat_expression[2U];
   KRML_MAYBE_FOR2(i,
     (size_t)0U,
     (size_t)2U,
     (size_t)1U,
-    repeat_expression[i] = libcrux_sha3_portable_incremental_shake128_init(););
-  memcpy(shake128_state.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_7c));
+    shake128_state.data[i] = libcrux_sha3_portable_incremental_shake128_init(););
   KRML_MAYBE_FOR2(i,
     (size_t)0U,
     (size_t)2U,
@@ -5349,13 +5343,11 @@ with const generics
 static Eurydice_arr_9e ZERO_28(void)
 {
   Eurydice_arr_9e lit;
-  Eurydice_arr_d6 repeat_expression[16U];
   KRML_MAYBE_FOR16(i,
     (size_t)0U,
     (size_t)16U,
     (size_t)1U,
-    repeat_expression[i] = libcrux_ml_kem_vector_portable_ZERO_44(););
-  memcpy(lit.data, repeat_expression, (size_t)16U * sizeof (Eurydice_arr_d6));
+    lit.data[i] = libcrux_ml_kem_vector_portable_ZERO_44(););
   return lit;
 }
 
@@ -5439,13 +5431,11 @@ with const generics
 static Eurydice_arr_9e ZERO_0b_28(void)
 {
   Eurydice_arr_9e lit;
-  Eurydice_arr_d6 repeat_expression[16U];
   KRML_MAYBE_FOR16(i,
     (size_t)0U,
     (size_t)16U,
     (size_t)1U,
-    repeat_expression[i] = libcrux_ml_kem_vector_portable_ZERO_44(););
-  memcpy(lit.data, repeat_expression, (size_t)16U * sizeof (Eurydice_arr_d6));
+    lit.data[i] = libcrux_ml_kem_vector_portable_ZERO_44(););
   return lit;
 }
 
@@ -6545,21 +6535,22 @@ static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_94 default_c4_ee(
   Eurydice_arr_d20 uu____0;
   KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, uu____0.data[i] = ZERO_0b_28(););
   Eurydice_arr_ec uu____1 = { .data = { 0U } };
-  libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_94 lit0;
-  lit0.t_as_ntt = uu____0;
-  lit0.seed_for_A = uu____1;
-  Eurydice_arr_d20 repeat_expression0[4U];
+  Eurydice_arr_60 lit0;
   KRML_MAYBE_FOR4(i0,
     (size_t)0U,
     (size_t)4U,
     (size_t)1U,
     Eurydice_arr_d20 lit;
-    Eurydice_arr_9e repeat_expression[4U];
-    KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
-    memcpy(lit.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_9e));
-    repeat_expression0[i0] = lit;);
-  memcpy(lit0.A.data, repeat_expression0, (size_t)4U * sizeof (Eurydice_arr_d20));
-  return lit0;
+    KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, lit.data[i] = ZERO_0b_28(););
+    lit0.data[i0] = lit;);
+  return
+    (
+      KRML_CLITERAL(libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_94){
+        .t_as_ntt = uu____0,
+        .seed_for_A = uu____1,
+        .A = lit0
+      }
+    );
 }
 
 /**
@@ -6576,21 +6567,22 @@ static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_3b default_c4_66(
   Eurydice_arr_1e uu____0;
   KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, uu____0.data[i] = ZERO_0b_28(););
   Eurydice_arr_ec uu____1 = { .data = { 0U } };
-  libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_3b lit0;
-  lit0.t_as_ntt = uu____0;
-  lit0.seed_for_A = uu____1;
-  Eurydice_arr_1e repeat_expression0[2U];
+  Eurydice_arr_df0 lit0;
   KRML_MAYBE_FOR2(i0,
     (size_t)0U,
     (size_t)2U,
     (size_t)1U,
     Eurydice_arr_1e lit;
-    Eurydice_arr_9e repeat_expression[2U];
-    KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
-    memcpy(lit.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_9e));
-    repeat_expression0[i0] = lit;);
-  memcpy(lit0.A.data, repeat_expression0, (size_t)2U * sizeof (Eurydice_arr_1e));
-  return lit0;
+    KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, lit.data[i] = ZERO_0b_28(););
+    lit0.data[i0] = lit;);
+  return
+    (
+      KRML_CLITERAL(libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_3b){
+        .t_as_ntt = uu____0,
+        .seed_for_A = uu____1,
+        .A = lit0
+      }
+    );
 }
 
 /**
@@ -6607,21 +6599,22 @@ static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_51 default_c4_68(
   Eurydice_arr_bb uu____0;
   KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, uu____0.data[i] = ZERO_0b_28(););
   Eurydice_arr_ec uu____1 = { .data = { 0U } };
-  libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_51 lit0;
-  lit0.t_as_ntt = uu____0;
-  lit0.seed_for_A = uu____1;
-  Eurydice_arr_bb repeat_expression0[3U];
+  Eurydice_arr_1d lit0;
   KRML_MAYBE_FOR3(i0,
     (size_t)0U,
     (size_t)3U,
     (size_t)1U,
     Eurydice_arr_bb lit;
-    Eurydice_arr_9e repeat_expression[3U];
-    KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
-    memcpy(lit.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_9e));
-    repeat_expression0[i0] = lit;);
-  memcpy(lit0.A.data, repeat_expression0, (size_t)3U * sizeof (Eurydice_arr_bb));
-  return lit0;
+    KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, lit.data[i] = ZERO_0b_28(););
+    lit0.data[i0] = lit;);
+  return
+    (
+      KRML_CLITERAL(libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_51){
+        .t_as_ntt = uu____0,
+        .seed_for_A = uu____1,
+        .A = lit0
+      }
+    );
 }
 
 /**
@@ -6636,9 +6629,7 @@ with const generics
 static Eurydice_arr_d20 default_3c_ee(void)
 {
   Eurydice_arr_d20 lit;
-  Eurydice_arr_9e repeat_expression[4U];
-  KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
-  memcpy(lit.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_9e));
+  KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, lit.data[i] = ZERO_0b_28(););
   return lit;
 }
 
@@ -6654,9 +6645,7 @@ with const generics
 static Eurydice_arr_1e default_3c_66(void)
 {
   Eurydice_arr_1e lit;
-  Eurydice_arr_9e repeat_expression[2U];
-  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
-  memcpy(lit.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_9e));
+  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, lit.data[i] = ZERO_0b_28(););
   return lit;
 }
 
@@ -6672,9 +6661,7 @@ with const generics
 static Eurydice_arr_bb default_3c_68(void)
 {
   Eurydice_arr_bb lit;
-  Eurydice_arr_9e repeat_expression[3U];
-  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
-  memcpy(lit.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_9e));
+  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, lit.data[i] = ZERO_0b_28(););
   return lit;
 }
 
