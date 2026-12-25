@@ -275,6 +275,36 @@ let remove_array_repeats =
 
     method! visit_DGlobal _env flags name n t e1 = super#visit_DGlobal true flags name n t e1
 
+    (* let b; for (i = 0; i < len; i++) { (array_of b)[i] = init }; e2 *)
+    method private fill_in_place env b len init array_of e2 =
+      let module H = Krml.Helpers in
+      let len = self#visit_expr env len in
+      let init = self#visit_expr env init in
+      (* let b; *)
+      ELet
+        ( b,
+          H.any,
+          (* let _ = *)
+          with_type e2.typ
+            (ELet
+               ( H.sequence_binding (),
+                 (* for *)
+                 H.with_unit
+                   (EFor
+                      ( Krml.Helpers.fresh_binder ~mut:true "i" H.usize,
+                        H.zero_usize (* i = 0 *),
+                        H.mk_lt_usize (Krml.DeBruijn.lift 2 len) (* i < len *),
+                        H.mk_incr_usize (* i++ *),
+                        let i = with_type H.usize (EBound 0) in
+                        let array = array_of (with_type b.typ (EBound 1)) in
+                        let array_i =
+                          with_type (H.assert_tbuf_or_tarray array.typ) (EBufRead (array, i))
+                        in
+                        (* array[i] := init *)
+                        H.with_unit (EAssign (array_i, Krml.DeBruijn.lift 2 init)) )),
+                 (* e2 *)
+                 Krml.DeBruijn.lift 1 (self#visit_expr env e2) )) )
+
     method! visit_ELet ((under_global, _) as env) b e1 e2 =
       match e1.node with
       (* Nothing special here for EBufCreateL otherwise it breaks the invariant expected by
@@ -296,35 +326,25 @@ let remove_array_repeats =
                 ELet (b, e1, self#visit_expr env e2)
             | _ ->
                 (* Case 3. *)
-
-                (* let b = [ init; len ] *)
-                let module H = Krml.Helpers in
-                let len = self#visit_expr env len in
-                let init = self#visit_expr env init in
-                (* let b; *)
-                ELet
-                  ( b,
-                    H.any,
-                    (* let _ = *)
-                    with_type e2.typ
-                      (ELet
-                         ( H.sequence_binding (),
-                           (* for *)
-                           H.with_unit
-                             (EFor
-                                ( Krml.Helpers.fresh_binder ~mut:true "i" H.usize,
-                                  H.zero_usize (* i = 0 *),
-                                  H.mk_lt_usize (Krml.DeBruijn.lift 2 len) (* i < len *),
-                                  H.mk_incr_usize (* i++ *),
-                                  let i = with_type H.usize (EBound 0) in
-                                  let b = with_type b.typ (EBound 1) in
-                                  let b_i =
-                                    with_type (H.assert_tbuf_or_tarray b.typ) (EBufRead (b, i))
-                                  in
-                                  (* b[i] := init *)
-                                  H.with_unit (EAssign (b_i, Krml.DeBruijn.lift 2 init)) )),
-                           (* e2 *)
-                           Krml.DeBruijn.lift 1 (self#visit_expr env e2) )) ))
+                self#fill_in_place env b len init Fun.id e2)
+          end
+      | EFlat
+          [
+            ( Some "data",
+              {
+                node =
+                  EApp
+                    ({ node = ETApp ({ node = EQualified lid; _ }, [ len ], _, [ _ ]); _ }, [ init ]);
+                typ = t_array;
+                _;
+              } );
+          ]
+        when lid = Builtin.array_repeat.name && self#is_arr_typ e1.typ ->
+          (* Same as above, except that the array is wrapped in a struct. Initializing the field
+             in place avoids a temporary array, along with a copy of it into the field. *)
+          begin try ELet (b, (self#expand_repeat under_global) e1, self#visit_expr env e2)
+          with Not_found ->
+            self#fill_in_place env b len init (fun b -> with_type t_array (EField (b, "data"))) e2
           end
       | _ -> super#visit_ELet env b e1 e2
   end

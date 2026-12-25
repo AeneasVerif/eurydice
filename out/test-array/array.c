@@ -65,10 +65,7 @@ array_Foo array_mk_foo(void)
 {
   Eurydice_arr_a0 x = { .data = { 0U } };
   Eurydice_arr_a0 y;
-  uint32_t repeat_expression[2U];
-  for (uint32_t _i = 0U; _i < (size_t)2U; ++_i)
-    repeat_expression[_i] = 1U;
-  memcpy(y.data, repeat_expression, (size_t)2U * sizeof (uint32_t));
+  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, y.data[i] = 1U;);
   return (KRML_CLITERAL(array_Foo){ .x = x, .y = y });
 }
 
@@ -329,13 +326,11 @@ void array_main(void)
   /* XXX1 */
   array_Foo uu____0 = array_mk_foo2();
   Eurydice_arr_a0 x = uu____0.x;
-  Eurydice_arr_a0 y = uu____0.y;
+  Eurydice_arr_a0 y0 = uu____0.y;
   uint32_t unsigned0 = 0U;
   array_mut_array(x);
   /* XXX2 */
-  array_mut_foo((KRML_CLITERAL(array_Foo){ .x = x, .y = y }));
-  /* XXX3
-    XXX4 */
+  array_mut_foo((KRML_CLITERAL(array_Foo){ .x = x, .y = y0 }));
   const_uint32_t__x2 uu____1 = { .fst = &x.data[0U], .snd = &unsigned0 };
   EURYDICE_ASSERT(*uu____1.fst == *uu____1.snd, "panic!");
   Eurydice_arr_6c a = array_mk_incr_55();
@@ -360,16 +355,16 @@ void array_main(void)
   EURYDICE_ASSERT(*uu____5.fst == *uu____5.snd, "panic!");
   /* XXX6 */
   Eurydice_arr_a0 x0;
-  uint32_t repeat_expression0[2U];
-  for (uint32_t _i = 0U; _i < (size_t)2U; ++_i)
-    repeat_expression0[_i] = 2U;
-  memcpy(x0.data, repeat_expression0, (size_t)2U * sizeof (uint32_t));
-  Eurydice_arr_a0 y0;
-  uint32_t repeat_expression[2U];
-  for (uint32_t _i = 0U; _i < (size_t)2U; ++_i)
-    repeat_expression[_i] = 2U;
-  memcpy(y0.data, repeat_expression, (size_t)2U * sizeof (uint32_t));
-  bool b = array_const_eq_af(x0, y0);
+  KRML_MAYBE_FOR2(i,
+    (size_t)0U,
+    (size_t)2U,
+    (size_t)1U,
+    /* XXX3
+      XXX4 */
+    x0.data[i] = 2U;);
+  Eurydice_arr_a0 y;
+  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, y.data[i] = 2U;);
+  bool b = array_const_eq_af(x0, y);
   /* original Rust expression is not an lvalue in C */
   bool lvalue = true;
   const_bool__x2 uu____6 = { .fst = &b, .snd = &lvalue };

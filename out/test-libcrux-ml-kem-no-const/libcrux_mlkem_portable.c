@@ -5315,13 +5315,11 @@ KRML_MUSTINLINE Eurydice_arr_d6
 libcrux_ml_kem_vector_portable_vector_type_from_bytes(Eurydice_mut_borrow_slice_u8 array)
 {
   Eurydice_arr_d6 elements;
-  int16_t repeat_expression[16U];
   KRML_MAYBE_FOR16(i,
     (size_t)0U,
     (size_t)16U,
     (size_t)1U,
-    repeat_expression[i] = libcrux_secrets_int_I16(0););
-  memcpy(elements.data, repeat_expression, (size_t)16U * sizeof (int16_t));
+    elements.data[i] = libcrux_secrets_int_I16(0););
   for (size_t i = (size_t)0U; i < LIBCRUX_ML_KEM_VECTOR_TRAITS_FIELD_ELEMENTS_IN_VECTOR; i++)
   {
     size_t i0 = i;
@@ -5797,17 +5795,15 @@ sample_matrix_A_911(Eurydice_arr_60 *A_transpose, Eurydice_arr_31 *seed, bool tr
     (size_t)1U,
     size_t i1 = i0;
     Eurydice_arr_56 seeds;
-    Eurydice_arr_31 repeat_expression[4U];
     KRML_MAYBE_FOR4(i,
       (size_t)0U,
       (size_t)4U,
       (size_t)1U,
-      repeat_expression[i] =
+      seeds.data[i] =
         core_array__impl_core__clone__Clone_for__T__N___clone((size_t)34U,
           seed,
           uint8_t,
           Eurydice_arr_31););
-    memcpy(seeds.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_31));
     KRML_MAYBE_FOR4(i,
       (size_t)0U,
       (size_t)4U,
@@ -5847,17 +5843,15 @@ sample_matrix_A_91(Eurydice_arr_1d *A_transpose, Eurydice_arr_31 *seed, bool tra
     (size_t)1U,
     size_t i1 = i0;
     Eurydice_arr_81 seeds;
-    Eurydice_arr_31 repeat_expression[3U];
     KRML_MAYBE_FOR3(i,
       (size_t)0U,
       (size_t)3U,
       (size_t)1U,
-      repeat_expression[i] =
+      seeds.data[i] =
         core_array__impl_core__clone__Clone_for__T__N___clone((size_t)34U,
           seed,
           uint8_t,
           Eurydice_arr_31););
-    memcpy(seeds.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_31));
     KRML_MAYBE_FOR3(i,
       (size_t)0U,
       (size_t)3U,
@@ -5897,17 +5891,15 @@ sample_matrix_A_910(Eurydice_arr_df0 *A_transpose, Eurydice_arr_31 *seed, bool t
     (size_t)1U,
     size_t i1 = i0;
     Eurydice_arr_bf seeds;
-    Eurydice_arr_31 repeat_expression[2U];
     KRML_MAYBE_FOR2(i,
       (size_t)0U,
       (size_t)2U,
       (size_t)1U,
-      repeat_expression[i] =
+      seeds.data[i] =
         core_array__impl_core__clone__Clone_for__T__N___clone((size_t)34U,
           seed,
           uint8_t,
           Eurydice_arr_31););
-    memcpy(seeds.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_31));
     KRML_MAYBE_FOR2(i,
       (size_t)0U,
       (size_t)2U,
@@ -6160,17 +6152,15 @@ sample_vector_cbd_then_ntt_bf1(
 )
 {
   Eurydice_arr_890 prf_inputs;
-  Eurydice_arr_fa repeat_expression[4U];
   KRML_MAYBE_FOR4(i,
     (size_t)0U,
     (size_t)4U,
     (size_t)1U,
-    repeat_expression[i] =
+    prf_inputs.data[i] =
       core_array__impl_core__clone__Clone_for__T__N___clone((size_t)33U,
         prf_input,
         uint8_t,
         Eurydice_arr_fa););
-  memcpy(prf_inputs.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_fa));
   domain_separator = libcrux_ml_kem_utils_prf_input_inc_23(&prf_inputs, domain_separator);
   Eurydice_arr_3b0 prf_outputs = PRFxN_29_f5(&prf_inputs);
   KRML_MAYBE_FOR4(i,
@@ -6206,17 +6196,15 @@ sample_vector_cbd_then_ntt_bf0(
 )
 {
   Eurydice_arr_4d prf_inputs;
-  Eurydice_arr_fa repeat_expression[2U];
   KRML_MAYBE_FOR2(i,
     (size_t)0U,
     (size_t)2U,
     (size_t)1U,
-    repeat_expression[i] =
+    prf_inputs.data[i] =
       core_array__impl_core__clone__Clone_for__T__N___clone((size_t)33U,
         prf_input,
         uint8_t,
         Eurydice_arr_fa););
-  memcpy(prf_inputs.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_fa));
   domain_separator = libcrux_ml_kem_utils_prf_input_inc_af(&prf_inputs, domain_separator);
   Eurydice_arr_eb prf_outputs = PRFxN_29_d5(&prf_inputs);
   KRML_MAYBE_FOR2(i,
@@ -6252,17 +6240,15 @@ sample_vector_cbd_then_ntt_bf(
 )
 {
   Eurydice_arr_801 prf_inputs;
-  Eurydice_arr_fa repeat_expression[3U];
   KRML_MAYBE_FOR3(i,
     (size_t)0U,
     (size_t)3U,
     (size_t)1U,
-    repeat_expression[i] =
+    prf_inputs.data[i] =
       core_array__impl_core__clone__Clone_for__T__N___clone((size_t)33U,
         prf_input,
         uint8_t,
         Eurydice_arr_fa););
-  memcpy(prf_inputs.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_fa));
   domain_separator = libcrux_ml_kem_utils_prf_input_inc_78(&prf_inputs, domain_separator);
   Eurydice_arr_58 prf_outputs = PRFxN_29_3b(&prf_inputs);
   KRML_MAYBE_FOR3(i,
@@ -6566,14 +6552,12 @@ with const generics
 static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_94 default_c4_ee(void)
 {
   Eurydice_arr_d20 uu____0;
-  Eurydice_arr_9e repeat_expression0[4U];
-  KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, repeat_expression0[i] = ZERO_0b_28(););
-  memcpy(uu____0.data, repeat_expression0, (size_t)4U * sizeof (Eurydice_arr_9e));
+  KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, uu____0.data[i] = ZERO_0b_28(););
   Eurydice_arr_ec uu____1 = { .data = { 0U } };
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_94 lit0;
   lit0.t_as_ntt = uu____0;
   lit0.seed_for_A = uu____1;
-  Eurydice_arr_d20 repeat_expression1[4U];
+  Eurydice_arr_d20 repeat_expression0[4U];
   KRML_MAYBE_FOR4(i0,
     (size_t)0U,
     (size_t)4U,
@@ -6582,8 +6566,8 @@ static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_94 default_c4_ee(
     Eurydice_arr_9e repeat_expression[4U];
     KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
     memcpy(lit.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_9e));
-    repeat_expression1[i0] = lit;);
-  memcpy(lit0.A.data, repeat_expression1, (size_t)4U * sizeof (Eurydice_arr_d20));
+    repeat_expression0[i0] = lit;);
+  memcpy(lit0.A.data, repeat_expression0, (size_t)4U * sizeof (Eurydice_arr_d20));
   return lit0;
 }
 
@@ -6599,14 +6583,12 @@ with const generics
 static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_3b default_c4_66(void)
 {
   Eurydice_arr_1e uu____0;
-  Eurydice_arr_9e repeat_expression0[2U];
-  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, repeat_expression0[i] = ZERO_0b_28(););
-  memcpy(uu____0.data, repeat_expression0, (size_t)2U * sizeof (Eurydice_arr_9e));
+  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, uu____0.data[i] = ZERO_0b_28(););
   Eurydice_arr_ec uu____1 = { .data = { 0U } };
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_3b lit0;
   lit0.t_as_ntt = uu____0;
   lit0.seed_for_A = uu____1;
-  Eurydice_arr_1e repeat_expression1[2U];
+  Eurydice_arr_1e repeat_expression0[2U];
   KRML_MAYBE_FOR2(i0,
     (size_t)0U,
     (size_t)2U,
@@ -6615,8 +6597,8 @@ static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_3b default_c4_66(
     Eurydice_arr_9e repeat_expression[2U];
     KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
     memcpy(lit.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_9e));
-    repeat_expression1[i0] = lit;);
-  memcpy(lit0.A.data, repeat_expression1, (size_t)2U * sizeof (Eurydice_arr_1e));
+    repeat_expression0[i0] = lit;);
+  memcpy(lit0.A.data, repeat_expression0, (size_t)2U * sizeof (Eurydice_arr_1e));
   return lit0;
 }
 
@@ -6632,14 +6614,12 @@ with const generics
 static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_51 default_c4_68(void)
 {
   Eurydice_arr_bb uu____0;
-  Eurydice_arr_9e repeat_expression0[3U];
-  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, repeat_expression0[i] = ZERO_0b_28(););
-  memcpy(uu____0.data, repeat_expression0, (size_t)3U * sizeof (Eurydice_arr_9e));
+  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, uu____0.data[i] = ZERO_0b_28(););
   Eurydice_arr_ec uu____1 = { .data = { 0U } };
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_51 lit0;
   lit0.t_as_ntt = uu____0;
   lit0.seed_for_A = uu____1;
-  Eurydice_arr_bb repeat_expression1[3U];
+  Eurydice_arr_bb repeat_expression0[3U];
   KRML_MAYBE_FOR3(i0,
     (size_t)0U,
     (size_t)3U,
@@ -6648,8 +6628,8 @@ static libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_51 default_c4_68(
     Eurydice_arr_9e repeat_expression[3U];
     KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, repeat_expression[i] = ZERO_0b_28(););
     memcpy(lit.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_9e));
-    repeat_expression1[i0] = lit;);
-  memcpy(lit0.A.data, repeat_expression1, (size_t)3U * sizeof (Eurydice_arr_bb));
+    repeat_expression0[i0] = lit;);
+  memcpy(lit0.A.data, repeat_expression0, (size_t)3U * sizeof (Eurydice_arr_bb));
   return lit0;
 }
 
@@ -7894,17 +7874,15 @@ sample_ring_element_cbd_bf1(
 )
 {
   Eurydice_arr_890 prf_inputs;
-  Eurydice_arr_fa repeat_expression[4U];
   KRML_MAYBE_FOR4(i,
     (size_t)0U,
     (size_t)4U,
     (size_t)1U,
-    repeat_expression[i] =
+    prf_inputs.data[i] =
       core_array__impl_core__clone__Clone_for__T__N___clone((size_t)33U,
         prf_input,
         uint8_t,
         Eurydice_arr_fa););
-  memcpy(prf_inputs.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_fa));
   domain_separator = libcrux_ml_kem_utils_prf_input_inc_23(&prf_inputs, domain_separator);
   Eurydice_arr_3b0 prf_outputs = PRFxN_29_f5(&prf_inputs);
   KRML_MAYBE_FOR4(i,
@@ -7938,17 +7916,15 @@ sample_ring_element_cbd_bf0(
 )
 {
   Eurydice_arr_4d prf_inputs;
-  Eurydice_arr_fa repeat_expression[2U];
   KRML_MAYBE_FOR2(i,
     (size_t)0U,
     (size_t)2U,
     (size_t)1U,
-    repeat_expression[i] =
+    prf_inputs.data[i] =
       core_array__impl_core__clone__Clone_for__T__N___clone((size_t)33U,
         prf_input,
         uint8_t,
         Eurydice_arr_fa););
-  memcpy(prf_inputs.data, repeat_expression, (size_t)2U * sizeof (Eurydice_arr_fa));
   domain_separator = libcrux_ml_kem_utils_prf_input_inc_af(&prf_inputs, domain_separator);
   Eurydice_arr_f3 prf_outputs = PRFxN_29_d50(&prf_inputs);
   KRML_MAYBE_FOR2(i,
@@ -7982,17 +7958,15 @@ sample_ring_element_cbd_bf(
 )
 {
   Eurydice_arr_801 prf_inputs;
-  Eurydice_arr_fa repeat_expression[3U];
   KRML_MAYBE_FOR3(i,
     (size_t)0U,
     (size_t)3U,
     (size_t)1U,
-    repeat_expression[i] =
+    prf_inputs.data[i] =
       core_array__impl_core__clone__Clone_for__T__N___clone((size_t)33U,
         prf_input,
         uint8_t,
         Eurydice_arr_fa););
-  memcpy(prf_inputs.data, repeat_expression, (size_t)3U * sizeof (Eurydice_arr_fa));
   domain_separator = libcrux_ml_kem_utils_prf_input_inc_78(&prf_inputs, domain_separator);
   Eurydice_arr_58 prf_outputs = PRFxN_29_3b(&prf_inputs);
   KRML_MAYBE_FOR3(i,

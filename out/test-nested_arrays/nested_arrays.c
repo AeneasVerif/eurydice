@@ -26,7 +26,6 @@ Eurydice_arr_a1 nested_arrays_test(void)
 void nested_arrays_main(void)
 {
   Eurydice_arr_9a keys;
-  Eurydice_arr_40 repeat_expression0[3U];
   for (size_t i0 = (size_t)0U; i0 < (size_t)3U; i0++)
   {
     Eurydice_arr_40 lit;
@@ -36,9 +35,8 @@ void nested_arrays_main(void)
       repeat_expression[i] = NESTED_ARRAYS_ZERO;
     }
     memcpy(lit.data, repeat_expression, (size_t)3U * sizeof (nested_arrays_Key));
-    repeat_expression0[i0] = lit;
+    keys.data[i0] = lit;
   }
-  memcpy(keys.data, repeat_expression0, (size_t)3U * sizeof (Eurydice_arr_40));
   for (size_t i0 = (size_t)0U; i0 < (size_t)3U; i0++)
   {
     size_t i1 = i0;

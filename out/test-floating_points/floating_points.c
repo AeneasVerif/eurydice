@@ -32,20 +32,16 @@ void floating_points_main(void)
 {
   float f = (float)1;
   Eurydice_arr_fe arr;
-  float repeat_expression0[100U];
   for (size_t i = (size_t)0U; i < (size_t)100U; i++)
   {
-    repeat_expression0[i] = f;
+    arr.data[i] = f;
   }
-  memcpy(arr.data, repeat_expression0, (size_t)100U * sizeof (float));
   double d = (double)1;
   Eurydice_arr_9f arr2;
-  double repeat_expression[100U];
   for (size_t i = (size_t)0U; i < (size_t)100U; i++)
   {
-    repeat_expression[i] = d;
+    arr2.data[i] = d;
   }
-  memcpy(arr2.data, repeat_expression, (size_t)100U * sizeof (double));
   /* original Rust expression is not an lvalue in C */
   float lvalue0 = (float)1;
   const_float__x2 uu____0 = { .fst = &arr.data[0U], .snd = &lvalue0 };

@@ -87,13 +87,9 @@ with const generics
 const_generics_Pair_30 const_generics_mk_pairs_67(uint32_t x, uint64_t y)
 {
   Eurydice_arr_a0 a1;
-  uint32_t repeat_expression0[2U];
-  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, repeat_expression0[i] = x;);
-  memcpy(a1.data, repeat_expression0, (size_t)2U * sizeof (uint32_t));
+  KRML_MAYBE_FOR2(i, (size_t)0U, (size_t)2U, (size_t)1U, a1.data[i] = x;);
   Eurydice_arr_e4 a2;
-  uint64_t repeat_expression[4U];
-  KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, repeat_expression[i] = y;);
-  memcpy(a2.data, repeat_expression, (size_t)4U * sizeof (uint64_t));
+  KRML_MAYBE_FOR4(i, (size_t)0U, (size_t)4U, (size_t)1U, a2.data[i] = y;);
   const_generics_Pair_67 p1 = { .left = a1, .right = a2 };
   const_generics_Pair_54 p2 = { .left = a2, .right = a1 };
   return (KRML_CLITERAL(const_generics_Pair_30){ .left = p1.left, .right = p2.right });
@@ -124,17 +120,13 @@ with const generics
 bool const_generics_f_06(uint32_t x, size_t y)
 {
   Eurydice_arr_d5 arr1;
-  uint32_t repeat_expression0[1U];
   {
-    repeat_expression0[0U] = x;
+    arr1.data[0U] = x;
   }
-  memcpy(arr1.data, repeat_expression0, (size_t)1U * sizeof (uint32_t));
   Eurydice_arr_58 arr2;
-  size_t repeat_expression[1U];
   {
-    repeat_expression[0U] = y;
+    arr2.data[0U] = y;
   }
-  memcpy(arr2.data, repeat_expression, (size_t)1U * sizeof (size_t));
   if (!(arr1.data[0U] == 2U))
   {
     return false;
@@ -151,13 +143,9 @@ with const generics
 bool const_generics_f_16(uint32_t x, size_t y)
 {
   Eurydice_arr_a5 arr1;
-  uint32_t repeat_expression0[3U];
-  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, repeat_expression0[i] = x;);
-  memcpy(arr1.data, repeat_expression0, (size_t)3U * sizeof (uint32_t));
+  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, arr1.data[i] = x;);
   Eurydice_arr_eb arr2;
-  size_t repeat_expression[3U];
-  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, repeat_expression[i] = y;);
-  memcpy(arr2.data, repeat_expression, (size_t)3U * sizeof (size_t));
+  KRML_MAYBE_FOR3(i, (size_t)0U, (size_t)3U, (size_t)1U, arr2.data[i] = y;);
   if (!(arr1.data[0U] == 4U))
   {
     return false;
