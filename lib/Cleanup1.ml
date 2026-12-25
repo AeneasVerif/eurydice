@@ -32,7 +32,56 @@ let already_clean = function
   | [ "alloc"; "vec"; _ ], "try_with_capacity" -> true
   | _ -> false
 
-let remove_assignments =
+(* The variable that this place is a part of, if any. *)
+let rec root_of_place e =
+  match e.node with
+  | EOpen (_, a) -> Some (a, e.typ)
+  | EField (e, _) -> root_of_place e
+  | EBufRead (({ typ = TArray _ | TCgArray _; _ } as e), _) -> root_of_place e
+  | _ -> None
+
+(* Can a value of this type hold a borrow? Unknown types are assumed not to. *)
+let may_hold_borrow files =
+  let defs = Hashtbl.create 41 in
+  List.iter
+    (fun (_, decls) ->
+      List.iter
+        (function
+          | DType (lid, _, _, _, def) -> Hashtbl.replace defs lid def
+          | _ -> ())
+        decls)
+    files;
+  let cache = Hashtbl.create 41 in
+  let visitor =
+    object (self)
+      inherit [_] reduce as super
+      method private zero = false
+      method private plus = ( || )
+      method! visit_TBuf _ _ _ = true
+      method! visit_TArrow _ _ _ = false
+
+      method private visit_lid lid =
+        lid = Builtin.dst_ref_shared || lid = Builtin.dst_ref_mut
+        ||
+        match Hashtbl.find_opt cache lid with
+        | Some b -> b
+        | None ->
+            Hashtbl.add cache lid false;
+            let b =
+              match Hashtbl.find_opt defs lid with
+              | Some def -> self#visit_type_def () def
+              | None -> false
+            in
+            Hashtbl.replace cache lid b;
+            b
+
+      method! visit_TQualified _ lid = self#visit_lid lid
+      method! visit_TApp env lid ts = self#visit_lid lid || super#visit_TApp env lid ts
+    end
+  in
+  fun t -> visitor#visit_typ () t
+
+let remove_assignments may_hold_borrow =
   object (self)
     inherit [_] map
 
@@ -113,6 +162,102 @@ let remove_assignments =
 
       let ( ++ ) = AtomSet.union in
 
+      (* [blocks] are about to become C blocks, and variables in [outside] are declared before them.
+         Variables that are borrowed within the blocks also need to be declared before them if the
+         borrow may outlive the blocks. This is a flow-insensitive approximation: an assignment (or a
+         call that receives a mutable reference) may cause any of the borrows it mentions to end up in
+         any of the variables it mentions. *)
+      let with_borrowed not_yet_closed outside blocks =
+        let is_outside a = AtomSet.mem a outside || not (AtomMap.mem a not_yet_closed) in
+        let borrowed = ref AtomSet.empty in
+        (* Is there any store to something that outlives the blocks? *)
+        let stores_outside = ref false in
+        (* For each assignment or call: does it mention something that outlives the blocks (and may
+           hold a borrow), and which variables does it mention. *)
+        let flows = ref [] in
+        let mentions es =
+          let reaches_outside = ref false in
+          let atoms = ref AtomSet.empty in
+          let mention a t =
+            atoms := AtomSet.add a !atoms;
+            if is_outside a && may_hold_borrow t then
+              reaches_outside := true
+          in
+          let visitor =
+            object
+              inherit [_] iter as super
+
+              method! visit_EOpen (_, t) _ a =
+                if may_hold_borrow t then
+                  mention a t
+
+              (* All local variables are open at this stage: this is a function parameter, or a variable
+                 bound in a pattern. *)
+              method! visit_EBound (_, t) _ =
+                if may_hold_borrow t then
+                  reaches_outside := true
+
+              method! visit_EAddrOf env e =
+                Option.iter (fun (a, t) -> mention a t) (root_of_place e);
+                super#visit_EAddrOf env e
+            end
+          in
+          List.iter (visitor#visit_expr_w ()) es;
+          !reaches_outside, !atoms
+        in
+        let collect =
+          object
+            inherit [_] iter as super
+
+            method! visit_EAddrOf env e =
+              Option.iter (fun (a, _) -> borrowed := AtomSet.add a !borrowed) (root_of_place e);
+              super#visit_EAddrOf env e
+
+            method! visit_EAssign env lhs rhs =
+              if may_hold_borrow lhs.typ then begin
+                flows := mentions [ lhs; rhs ] :: !flows;
+                match root_of_place lhs with
+                | Some (a, _) when not (is_outside a) -> ()
+                | _ -> stores_outside := true
+              end;
+              super#visit_EAssign env lhs rhs
+
+            method! visit_EApp env e es =
+              let may_store_into e =
+                match e.typ with
+                | TBuf (t, false) -> may_hold_borrow t
+                | TApp (lid, t :: _) when lid = Builtin.dst_ref_mut -> may_hold_borrow t
+                | _ -> false
+              in
+              if List.exists may_store_into es then begin
+                flows := mentions es :: !flows;
+                stores_outside := true
+              end;
+              super#visit_EApp env e es
+          end
+        in
+        List.iter (collect#visit_expr_w ()) blocks;
+        let rec escaping atoms =
+          let atoms' =
+            List.fold_left
+              (fun atoms (reaches_outside, mentioned) ->
+                if reaches_outside || not (AtomSet.disjoint mentioned atoms) then
+                  atoms ++ mentioned
+                else
+                  atoms)
+              atoms !flows
+          in
+          if AtomSet.equal atoms atoms' then
+            atoms
+          else
+            escaping atoms'
+        in
+        if !stores_outside then
+          outside ++ AtomSet.inter !borrowed (escaping AtomSet.empty)
+        else
+          outside
+      in
+
       (* Called when hitting a node in terminal position: either fall back into
          the general case if it's a let-node; special treatment if it's
          control-flow (match, if, while); otherwise, just close everything now and
@@ -142,8 +287,10 @@ let remove_assignments =
                        recurse_or_close not_yet_closed e'' ))
         | EWhile (e, e') ->
             mk t e0.meta
-            @@ close_now_over not_yet_closed (count e) (fun not_yet_closed ->
-                EWhile (self#visit_expr_w not_yet_closed e, recurse_or_close not_yet_closed e'))
+            @@ close_now_over not_yet_closed
+                 (with_borrowed not_yet_closed (count e) [ e' ])
+                 (fun not_yet_closed ->
+                   EWhile (self#visit_expr_w not_yet_closed e, recurse_or_close not_yet_closed e'))
         | ESwitch (e, branches) ->
             mk t e0.meta
             @@ close_now_over not_yet_closed
@@ -186,7 +333,23 @@ let remove_assignments =
 
       match e1.node with
       | EAssign ({ node = EOpen (_, atom); _ }, e_rhs) when AtomMap.mem atom not_yet_closed ->
-          close_now_over not_yet_closed (count e_rhs) (fun not_yet_closed ->
+          (* If this is the iterator of a loop, then we cannot insert declarations between the two, as
+             this would defeat resugar_loops: anticipate on what the loop needs. *)
+          let borrowed_in_loop =
+            match e2.node with
+            | EWhile (_, body) | ELet (_, { node = EWhile (_, body); _ }, _) ->
+                let outside =
+                  match e2.node with
+                  | ELet (_, _, e2) -> AtomSet.inter (count body) (count e2)
+                  | _ -> AtomSet.empty
+                in
+                AtomSet.remove atom
+                  (AtomSet.diff (with_borrowed not_yet_closed outside [ body ]) outside)
+            | _ -> AtomSet.empty
+          in
+          close_now_over not_yet_closed
+            (count e_rhs ++ borrowed_in_loop)
+            (fun not_yet_closed ->
               (* Combined "close now" (above) + let-binding insertion in lieu of the assignment *)
               assert (is_sequence b.node.meta);
               let e2 = snd (open_binder b e2) in
@@ -206,14 +369,16 @@ let remove_assignments =
       | EIfThenElse (e, e', e'') ->
           assert (is_sequence b.node.meta);
           close_now_over not_yet_closed
-            ((* We must now bind: *)
-             count e
-            ++
-            (* whichever variables were in the condition *)
-            AtomSet.inter (count e') (count e'')
-            ++
-            (* variables that appear in both branches *)
-            AtomSet.inter (count e' ++ count e'') (count e2))
+            (with_borrowed not_yet_closed
+               ((* We must now bind: *)
+                count e
+               ++
+               (* whichever variables were in the condition *)
+               AtomSet.inter (count e') (count e'')
+               ++
+               (* variables that appear in both branches *)
+               AtomSet.inter (count e' ++ count e'') (count e2))
+               [ e'; e'' ])
             (* variables in either branch *and* used later *)
             (fun not_yet_closed ->
               ELet
@@ -229,7 +394,7 @@ let remove_assignments =
           close_now_over not_yet_closed
             (* We must be here variables that are declared in the condition, and variables that
                appear both in the loop body and its continuation. *)
-            (count e ++ AtomSet.inter (count e') (count e2))
+            (with_borrowed not_yet_closed (count e ++ AtomSet.inter (count e') (count e2)) [ e' ])
             (fun not_yet_closed ->
               ELet
                 ( b,
@@ -239,18 +404,20 @@ let remove_assignments =
       | ESwitch (e, branches) ->
           assert (is_sequence b.node.meta);
           close_now_over not_yet_closed
-            ((* We must now bind: *)
-             count e
-            ++
-            (* i.e., whichever variables were in the condition *)
-            Krml.KList.reduce AtomSet.inter (List.map (fun (_p, e) -> count e) branches)
-            ++
-            (* i.e., variables that appear in all branches -- note that
+            (with_borrowed not_yet_closed
+               ((* We must now bind: *)
+                count e
+               ++
+               (* i.e., whichever variables were in the condition *)
+               Krml.KList.reduce AtomSet.inter (List.map (fun (_p, e) -> count e) branches)
+               ++
+               (* i.e., variables that appear in all branches -- note that
                   switches don't bind variables in their branches so it's simpler
                   than the match below*)
-            AtomSet.inter
-              (Krml.KList.reduce ( ++ ) (List.map (fun (_, e) -> count e) branches))
-              (count e2))
+               AtomSet.inter
+                 (Krml.KList.reduce ( ++ ) (List.map (fun (_, e) -> count e) branches))
+                 (count e2))
+               (List.map snd branches))
             (* i.e., variables in either one of the branches *and* used later *)
             (fun not_yet_closed ->
               ELet
@@ -263,17 +430,19 @@ let remove_assignments =
       | EMatch (c, e, branches) ->
           assert (is_sequence b.node.meta);
           close_now_over not_yet_closed
-            ((* We must now bind: *)
-             count e
-            ++
-            (* i.e., whichever variables were in the condition *)
-            Krml.KList.reduce AtomSet.inter (List.map (fun (_bs, _p, e) -> count e) branches)
-            ++
-            (* i.e., variables that appear in all branches -- note that we
+            (with_borrowed not_yet_closed
+               ((* We must now bind: *)
+                count e
+               ++
+               (* i.e., whichever variables were in the condition *)
+               Krml.KList.reduce AtomSet.inter (List.map (fun (_bs, _p, e) -> count e) branches)
+               ++
+               (* i.e., variables that appear in all branches -- note that we
                   don't open _bs meaning that we don't collect bound variables in this branch *)
-            AtomSet.inter
-              (Krml.KList.reduce ( ++ ) (List.map (fun (_, _, e) -> count e) branches))
-              (count e2))
+               AtomSet.inter
+                 (Krml.KList.reduce ( ++ ) (List.map (fun (_, _, e) -> count e) branches))
+                 (count e2))
+               (List.map (fun (_, _, e) -> e) branches))
             (* i.e., variables in either one of the branches *and* used later *)
             (fun not_yet_closed ->
               ELet
@@ -513,7 +682,7 @@ let remove_units =
 
 let cleanup files =
   let files = remove_units#visit_files () files in
-  let files = remove_assignments#visit_files AtomMap.empty files in
+  let files = (remove_assignments (may_hold_borrow files))#visit_files AtomMap.empty files in
   let files = unsigned_overflow_is_ok_in_c#visit_files () files in
   let files = remove_terminal_returns#visit_files true files in
   let files = Krml.Simplify.optimize_lets files in
