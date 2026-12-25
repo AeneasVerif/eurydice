@@ -27,7 +27,21 @@ typedef struct tuple_90_s
 }
 tuple_90;
 
+/**
+A monomorphic instance of n-tuple
+with types size_t, bool
+
+*/
+typedef struct tuple_c9_s
+{
+  size_t fst;
+  bool snd;
+}
+tuple_c9;
+
 extern int32_t core_clone_impls__impl_core__clone__Clone_for_i32__clone(const int32_t *x0);
+
+extern size_t core_clone_impls__impl_core__clone__Clone_for_usize__clone(const size_t *x0);
 
 #define core_cmp_Ordering_Less -1
 #define core_cmp_Ordering_Equal 0
@@ -94,10 +108,22 @@ core_cmp_impls__impl_core__cmp__PartialEq_i32__for_i32__eq(
   const int32_t *x1
 );
 
+extern bool
+core_cmp_impls__impl_core__cmp__PartialEq_usize__for_usize__eq(
+  const size_t *x0,
+  const size_t *x1
+);
+
 extern core_option_Option_77
 core_cmp_impls__impl_core__cmp__PartialOrd_i32__for_i32__partial_cmp(
   const int32_t *x0,
   const int32_t *x1
+);
+
+extern core_option_Option_77
+core_cmp_impls__impl_core__cmp__PartialOrd_usize__for_usize__partial_cmp(
+  const size_t *x0,
+  const size_t *x1
 );
 
 #define core_result_Ok 0
@@ -107,6 +133,33 @@ typedef uint8_t core_result_Result_10;
 
 extern core_result_Result_10
 core_fmt_num__impl_core__fmt__Debug_for_i32__fmt(const int32_t *x0, core_fmt_Formatter *x1);
+
+extern core_result_Result_10
+core_fmt_num__impl_core__fmt__Debug_for_usize__fmt(const size_t *x0, core_fmt_Formatter *x1);
+
+extern tuple_c9
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_overflowing(
+  size_t x0,
+  size_t x1
+);
+
+extern tuple_c9
+core_iter_range__impl_core__iter__range__Step_for_usize__forward_overflowing(
+  size_t x0,
+  size_t x1
+);
+
+extern core_option_Option_87
+core_iter_range__impl_core__iter__range__Step_for_usize__backward_checked(size_t x0, size_t x1);
+
+extern core_option_Option_87
+core_iter_range__impl_core__iter__range__Step_for_usize__forward_checked(size_t x0, size_t x1);
+
+extern tuple_21
+core_iter_range__impl_core__iter__range__Step_for_usize__steps_between(
+  const size_t *x0,
+  const size_t *x1
+);
 
 extern tuple_90
 core_iter_range__impl_core__iter__range__Step_for_i32__backward_overflowing(
@@ -143,6 +196,8 @@ void step_by_bar(void);
 void step_by_main1(void);
 
 void step_by_main2(void);
+
+size_t step_by_variable_step(size_t n);
 
 void step_by_main(void);
 

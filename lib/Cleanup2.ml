@@ -1038,7 +1038,7 @@ let resugar_loops =
             e_start,
             mk_lt w (Krml.DeBruijn.lift 1 e_end),
             (* XXX seems like the increment is always size_t here ?! *)
-            mk_incr_e w (with_type t1 (ECast (e_increment, t1))),
+            mk_incr_e w (with_type t1 (ECast (Krml.DeBruijn.lift 1 e_increment, t1))),
             with_type TUnit (ESequence (
               List.map (self#visit_expr env) e_body
             ))
