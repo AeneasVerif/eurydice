@@ -104,6 +104,7 @@ test-more_primitive_types: EXTRA = --config test/more_primitive_types.yaml
 test-global_ref: EXTRA_C = ../../test/core_cmp_lib.c
 test-lvalue: CFLAGS += -Wno-unused-but-set-variable
 test-issue_shift: CFLAGS += -fsanitize=undefined
+test-borrow_in_block: CFLAGS += -fsanitize=address
 
 
 test-%: test/%.llbc out/test-%/main.c | all

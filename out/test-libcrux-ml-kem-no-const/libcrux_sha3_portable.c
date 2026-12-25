@@ -2912,12 +2912,13 @@ libcrux_sha3_generic_keccak_portable_keccak1_220(
   size_t input_len = input.meta;
   size_t input_blocks = input_len / (size_t)136U;
   size_t input_rem = input_len % (size_t)136U;
+  Eurydice_arr_69 uu____0;
   for (size_t i = (size_t)0U; i < input_blocks; i++)
   {
     size_t i0 = i;
-    /* original Rust expression is not an lvalue in C */
-    Eurydice_arr_69 lvalue = { .data = { input } };
-    libcrux_sha3_generic_keccak_absorb_block_26_e90(&s, &lvalue, i0 * (size_t)136U);
+    Eurydice_arr_7c *uu____1 = &s;
+    uu____0 = (KRML_CLITERAL(Eurydice_arr_69){ .data = { input } });
+    libcrux_sha3_generic_keccak_absorb_block_26_e90(uu____1, &uu____0, i0 * (size_t)136U);
   }
   /* original Rust expression is not an lvalue in C */
   Eurydice_arr_69 lvalue = { .data = { input } };
@@ -2960,12 +2961,13 @@ libcrux_sha3_generic_keccak_portable_keccak1_37(
   size_t input_len = input.meta;
   size_t input_blocks = input_len / (size_t)168U;
   size_t input_rem = input_len % (size_t)168U;
+  Eurydice_arr_69 uu____0;
   for (size_t i = (size_t)0U; i < input_blocks; i++)
   {
     size_t i0 = i;
-    /* original Rust expression is not an lvalue in C */
-    Eurydice_arr_69 lvalue = { .data = { input } };
-    libcrux_sha3_generic_keccak_absorb_block_26_e93(&s, &lvalue, i0 * (size_t)168U);
+    Eurydice_arr_7c *uu____1 = &s;
+    uu____0 = (KRML_CLITERAL(Eurydice_arr_69){ .data = { input } });
+    libcrux_sha3_generic_keccak_absorb_block_26_e93(uu____1, &uu____0, i0 * (size_t)168U);
   }
   /* original Rust expression is not an lvalue in C */
   Eurydice_arr_69 lvalue = { .data = { input } };
@@ -3008,12 +3010,13 @@ libcrux_sha3_generic_keccak_portable_keccak1_dc0(
   size_t input_len = input.meta;
   size_t input_blocks = input_len / (size_t)72U;
   size_t input_rem = input_len % (size_t)72U;
+  Eurydice_arr_69 uu____0;
   for (size_t i = (size_t)0U; i < input_blocks; i++)
   {
     size_t i0 = i;
-    /* original Rust expression is not an lvalue in C */
-    Eurydice_arr_69 lvalue = { .data = { input } };
-    libcrux_sha3_generic_keccak_absorb_block_26_e92(&s, &lvalue, i0 * (size_t)72U);
+    Eurydice_arr_7c *uu____1 = &s;
+    uu____0 = (KRML_CLITERAL(Eurydice_arr_69){ .data = { input } });
+    libcrux_sha3_generic_keccak_absorb_block_26_e92(uu____1, &uu____0, i0 * (size_t)72U);
   }
   /* original Rust expression is not an lvalue in C */
   Eurydice_arr_69 lvalue = { .data = { input } };
@@ -3056,12 +3059,13 @@ libcrux_sha3_generic_keccak_portable_keccak1_dc(
   size_t input_len = input.meta;
   size_t input_blocks = input_len / (size_t)104U;
   size_t input_rem = input_len % (size_t)104U;
+  Eurydice_arr_69 uu____0;
   for (size_t i = (size_t)0U; i < input_blocks; i++)
   {
     size_t i0 = i;
-    /* original Rust expression is not an lvalue in C */
-    Eurydice_arr_69 lvalue = { .data = { input } };
-    libcrux_sha3_generic_keccak_absorb_block_26_e91(&s, &lvalue, i0 * (size_t)104U);
+    Eurydice_arr_7c *uu____1 = &s;
+    uu____0 = (KRML_CLITERAL(Eurydice_arr_69){ .data = { input } });
+    libcrux_sha3_generic_keccak_absorb_block_26_e91(uu____1, &uu____0, i0 * (size_t)104U);
   }
   /* original Rust expression is not an lvalue in C */
   Eurydice_arr_69 lvalue = { .data = { input } };
@@ -3104,12 +3108,13 @@ libcrux_sha3_generic_keccak_portable_keccak1_22(
   size_t input_len = input.meta;
   size_t input_blocks = input_len / (size_t)136U;
   size_t input_rem = input_len % (size_t)136U;
+  Eurydice_arr_69 uu____0;
   for (size_t i = (size_t)0U; i < input_blocks; i++)
   {
     size_t i0 = i;
-    /* original Rust expression is not an lvalue in C */
-    Eurydice_arr_69 lvalue = { .data = { input } };
-    libcrux_sha3_generic_keccak_absorb_block_26_e90(&s, &lvalue, i0 * (size_t)136U);
+    Eurydice_arr_7c *uu____1 = &s;
+    uu____0 = (KRML_CLITERAL(Eurydice_arr_69){ .data = { input } });
+    libcrux_sha3_generic_keccak_absorb_block_26_e90(uu____1, &uu____0, i0 * (size_t)136U);
   }
   /* original Rust expression is not an lvalue in C */
   Eurydice_arr_69 lvalue = { .data = { input } };
@@ -3152,12 +3157,13 @@ libcrux_sha3_generic_keccak_portable_keccak1_3a(
   size_t input_len = input.meta;
   size_t input_blocks = input_len / (size_t)144U;
   size_t input_rem = input_len % (size_t)144U;
+  Eurydice_arr_69 uu____0;
   for (size_t i = (size_t)0U; i < input_blocks; i++)
   {
     size_t i0 = i;
-    /* original Rust expression is not an lvalue in C */
-    Eurydice_arr_69 lvalue = { .data = { input } };
-    libcrux_sha3_generic_keccak_absorb_block_26_e9(&s, &lvalue, i0 * (size_t)144U);
+    Eurydice_arr_7c *uu____1 = &s;
+    uu____0 = (KRML_CLITERAL(Eurydice_arr_69){ .data = { input } });
+    libcrux_sha3_generic_keccak_absorb_block_26_e9(uu____1, &uu____0, i0 * (size_t)144U);
   }
   /* original Rust expression is not an lvalue in C */
   Eurydice_arr_69 lvalue = { .data = { input } };
