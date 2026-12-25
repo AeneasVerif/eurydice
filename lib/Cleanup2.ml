@@ -219,6 +219,14 @@ let remove_array_repeats =
           end
       | _ -> super#visit_EApp env e es
 
+    (* Not in let-binding position either; same as above, but we let-bind the whole struct rather than
+       just the array underneath, so that visit_ELet can initialize it in place. *)
+    method! visit_EFlat ((under_global, t) as env) fields =
+      let e = with_type t (EFlat fields) in
+      match self#wrapped_repeat under_global e with
+      | Some _ -> self#visit_ELet env (H.fresh_binder ~mut:true "lit" t) e (with_type t (EBound 0))
+      | None -> super#visit_EFlat env fields
+
     method private assert_length len =
       match len.node with
       | EConstant (_, s) -> int_of_string s
@@ -273,7 +281,65 @@ let remove_array_repeats =
           else
             raise Not_found
 
+    (* Recognizes { .data = [init; len] }, possibly underneath structs with a single field, provided it
+       cannot be expanded into an initializer list. Returns the length, the initial value, and a
+       function that projects the array out of the struct. *)
+    method private wrapped_repeat under_global e =
+      match e.node with
+      | EFlat
+          [
+            ( Some "data",
+              {
+                node =
+                  EApp
+                    ({ node = ETApp ({ node = EQualified lid; _ }, [ len ], _, [ _ ]); _ }, [ init ]);
+                typ = t_array;
+                _;
+              } );
+          ]
+        when lid = Builtin.array_repeat.name && self#is_arr_typ e.typ -> (
+          match self#expand_repeat under_global e with
+          | _ -> None
+          | exception Not_found -> Some (len, init, fun e -> with_type t_array (EField (e, "data")))
+          )
+      | EFlat [ (Some f, e1) ] ->
+          Option.map
+            (fun (len, init, array_of) ->
+              len, init, fun e -> array_of (with_type e1.typ (EField (e, f))))
+            (self#wrapped_repeat under_global e1)
+      | _ -> None
+
     method! visit_DGlobal _env flags name n t e1 = super#visit_DGlobal true flags name n t e1
+
+    (* let b; for (i = 0; i < len; i++) { (array_of b)[i] = init }; e2 *)
+    method private fill_in_place env b len init array_of e2 =
+      let module H = Krml.Helpers in
+      let len = self#visit_expr env len in
+      let init = self#visit_expr env init in
+      (* let b; *)
+      ELet
+        ( b,
+          H.any,
+          (* let _ = *)
+          with_type e2.typ
+            (ELet
+               ( H.sequence_binding (),
+                 (* for *)
+                 H.with_unit
+                   (EFor
+                      ( Krml.Helpers.fresh_binder ~mut:true "i" H.usize,
+                        H.zero_usize (* i = 0 *),
+                        H.mk_lt_usize (Krml.DeBruijn.lift 2 len) (* i < len *),
+                        H.mk_incr_usize (* i++ *),
+                        let i = with_type H.usize (EBound 0) in
+                        let array = array_of (with_type b.typ (EBound 1)) in
+                        let array_i =
+                          with_type (H.assert_tbuf_or_tarray array.typ) (EBufRead (array, i))
+                        in
+                        (* array[i] := init *)
+                        H.with_unit (EAssign (array_i, Krml.DeBruijn.lift 2 init)) )),
+                 (* e2 *)
+                 Krml.DeBruijn.lift 1 (self#visit_expr env e2) )) )
 
     method! visit_ELet ((under_global, _) as env) b e1 e2 =
       match e1.node with
@@ -296,37 +362,15 @@ let remove_array_repeats =
                 ELet (b, e1, self#visit_expr env e2)
             | _ ->
                 (* Case 3. *)
-
-                (* let b = [ init; len ] *)
-                let module H = Krml.Helpers in
-                let len = self#visit_expr env len in
-                let init = self#visit_expr env init in
-                (* let b; *)
-                ELet
-                  ( b,
-                    H.any,
-                    (* let _ = *)
-                    with_type e2.typ
-                      (ELet
-                         ( H.sequence_binding (),
-                           (* for *)
-                           H.with_unit
-                             (EFor
-                                ( Krml.Helpers.fresh_binder ~mut:true "i" H.usize,
-                                  H.zero_usize (* i = 0 *),
-                                  H.mk_lt_usize (Krml.DeBruijn.lift 2 len) (* i < len *),
-                                  H.mk_incr_usize (* i++ *),
-                                  let i = with_type H.usize (EBound 0) in
-                                  let b = with_type b.typ (EBound 1) in
-                                  let b_i =
-                                    with_type (H.assert_tbuf_or_tarray b.typ) (EBufRead (b, i))
-                                  in
-                                  (* b[i] := init *)
-                                  H.with_unit (EAssign (b_i, Krml.DeBruijn.lift 2 init)) )),
-                           (* e2 *)
-                           Krml.DeBruijn.lift 1 (self#visit_expr env e2) )) ))
+                self#fill_in_place env b len init Fun.id e2)
           end
-      | _ -> super#visit_ELet env b e1 e2
+      | _ -> (
+          match self#wrapped_repeat under_global e1 with
+          | Some (len, init, array_of) ->
+              (* Same as above, except that the array is wrapped in a struct. Initializing the field
+                 in place avoids a temporary array, along with a copy of it into the field. *)
+              self#fill_in_place env b len init array_of e2
+          | None -> super#visit_ELet env b e1 e2)
   end
 
 let remove_array_from_fn files =

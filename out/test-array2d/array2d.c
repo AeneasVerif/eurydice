@@ -33,13 +33,11 @@ bool array2d_f(Eurydice_arr_ac x)
 void array2d_main(void)
 {
   Eurydice_arr_ac y;
-  Eurydice_arr_a0 repeat_expression[4U];
   KRML_MAYBE_FOR4(i,
     (size_t)0U,
     (size_t)4U,
     (size_t)1U,
-    repeat_expression[i] = (KRML_CLITERAL(Eurydice_arr_a0){ .data = { 1U, 2U } }););
-  memcpy(y.data, repeat_expression, (size_t)4U * sizeof (Eurydice_arr_a0));
+    y.data[i] = (KRML_CLITERAL(Eurydice_arr_a0){ .data = { 1U, 2U } }););
   y.data[1U] = (KRML_CLITERAL(Eurydice_arr_a0){ .data = { 3U, 4U } });
   y.data[3U] = (KRML_CLITERAL(Eurydice_arr_a0){ .data = { 3U, 4U } });
   bool actual = array2d_f(y);
