@@ -2844,7 +2844,7 @@ let decl_of_id (env : env) (id : C.item_id) : K.decl option =
               []
             else
               [ Macro ]
-        | Static _ | VTableGlobal ->
+        | Static _ | VTableGlobal | AnonAlloc ->
             (* This one needs to have an address, so definitely not emitting it as a macro. *)
             []
       in
